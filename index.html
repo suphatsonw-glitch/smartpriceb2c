@@ -1,252 +1,619 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>คำนวณราคารายเดือน · Delish Foods</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0d2e1a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ราคาต่อ KG สำหรับ SAP · Delish Foods</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f1f6f1;--card:#fff;--tx:#1b2a1d;--mu:#5d6f60;--g1:#1b5e20;--g2:#2e7d32;--g3:#e8f5e9;--bd:#d3e2d4;--up:#c62828;--dn:#1565c0;--ok:#6d7f70}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a11;--card:#172419;--tx:#e6f0e7;--mu:#9bb09e;--g1:#2e7d32;--g2:#43a047;--g3:#1f3523;--bd:#2c4430;--up:#ef9a9a;--dn:#90caf9;--ok:#9bb09e}}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Sarabun,system-ui,sans-serif}
-header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center}
-.home{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;text-decoration:none;font-size:20px}
-.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:50;padding:16px}.mo>div{background:var(--card);border-radius:14px;padding:18px;max-width:440px;width:100%}.mo h3{color:var(--g2);font-size:16px;margin:0 0 8px}.mo .bar{justify-content:flex-end}
-header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.85;font-size:13px}
-main{max-width:1250px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:16px;color:var(--g2);display:flex;gap:8px;align-items:center}
-.card h2 b{background:var(--g2);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
-.drop{border:2px dashed var(--g2);background:var(--g3);border-radius:10px;padding:18px;text-align:center;cursor:pointer}
-.drop.on{background:var(--bd)}
-button,select,input{font:inherit}
-button{border:0;border-radius:8px;padding:8px 14px;background:var(--g2);color:#fff;cursor:pointer;font-weight:600}
-button.o{background:transparent;color:var(--g2);border:1px solid var(--g2)}
-button:hover{filter:brightness(1.1)}
-input,select{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 8px}
-input[type=number]{width:80px;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.row{display:flex;align-items:center;gap:8px;margin:6px 0}.row span{flex:1}
-h3{margin:0 0 4px;font-size:14px;color:var(--mu)}
-.hint{font-size:12px;color:var(--mu)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.chip{background:var(--g3);color:var(--g2);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
-.chip.w{background:#fff3e0;color:#e65100}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:transparent;color:var(--g2);border:1px solid var(--g2)}
-.tabs button.on{background:var(--g2);color:#fff}
-.sp{flex:1}
-.wrap{overflow-x:auto;max-height:560px;border:1px solid var(--bd);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{background:var(--g1);color:#fff;position:sticky;top:0;padding:8px;text-align:right;white-space:nowrap}
-td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
-td:nth-child(2){white-space:normal;min-width:200px}
-tr.sec td{background:var(--g3);color:var(--g1);font-weight:700;text-align:left}
-td small{display:block;font-size:11px;color:var(--mu)}
-.pr{font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}.ok{color:var(--ok)}
-.sap{border:1px solid var(--bd);border-radius:10px;padding:10px}
-.sap h3{color:var(--g2);display:flex;justify-content:space-between;align-items:center}
-textarea{width:100%;height:120px;font:12px monospace;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);padding:8px}
-.sap button{padding:4px 10px;font-size:13px;margin-top:6px}
-#pa{display:none}
-@media print{body{background:#fff;color:#000}header,main{display:none}#pa{display:block;padding:10mm}
-#pa table{font-size:12px}#pa th{background:#1b5e20!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#pa td{border-bottom:1px solid #aaa}#pa h2{color:#1b5e20}.sign{display:flex;justify-content:space-around;margin-top:40px}.sign div{border-top:1px solid #000;width:30%;text-align:center;padding-top:4px}}
+  :root{--bg:#f5f6f4;--card:#fff;--ink:#1d2a1f;--mute:#5f6b61;--line:#dfe3dd;--brand:#2e7d32;--brand2:#e8f3e9;--warn:#fff4c2;--warnInk:#7a5b00;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  :root{color-scheme:only light}
+  header{background:linear-gradient(135deg,#0d2e1a,#1a4a2e);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  header .home{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:20px}
+  header .ht{flex:1;min-width:0}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;opacity:.85;font-size:14px}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .step{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;align-items:center;justify-content:center}
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;cursor:pointer;color:var(--mute)}
+  .drop.over{border-color:var(--brand);background:var(--brand2)}
+  .drop b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  label.f{display:block;font-size:13px;color:var(--mute)}
+  select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;margin-top:3px}
+  .hint{font-size:12px;color:var(--mute);margin-top:3px;min-height:18px}
+  button{font:inherit;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+  .primary{background:var(--brand);color:#fff;font-weight:600}
+  .primary:disabled{background:#9db89f;cursor:not-allowed}
+  .ghost{background:var(--brand2);color:var(--brand)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat h3{margin:0 0 6px;font-size:15px}
+  .stat div{display:flex;justify-content:space-between;font-size:14px}
+  .stat .y{color:var(--warnInk)}
+  #platGrid .stat div.hint{display:block;line-height:1.6}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .tabs button{background:#eef0ec;padding:6px 12px;font-size:14px}
+  .tabs button.on{background:var(--ink);color:#fff}
+  .tablewrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{position:sticky;top:0;background:#f0f2ee;z-index:1}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.hl td{background:var(--warn)}
+  .err{color:var(--bad);font-weight:600}
+  .ok{color:var(--brand);font-weight:600}
+  .hidden{display:none}
+  small.mute{color:var(--mute)}
 </style>
 </head>
 <body>
-<header><a class="home" href="https://suphatsonw-glitch.github.io/homepage/" title="หน้าโฮม">🏠</a><div><h1>🌿 คำนวณราคารายเดือน</h1><p>DELISH FOODS · ต้นทุน/กก. → ราคาตามไซส์แพ็ค → ราคา/กก. สำหรับ SAP แยกแพลตฟอร์ม · <span id="sync">กำลังเชื่อมชีตกลาง…</span></p></div></header>
+<header>
+  <a class="home" href="https://suphatsonw-glitch.github.io/smartonlineb2c/" title="กลับหน้าศูนย์งานออนไลน์">🏠</a>
+  <div class="ht"><h1>ทำราคาต่อ KG สำหรับนำเข้า SAP</h1>
+  <p>อัปโหลดไฟล์ Price List → คำนวณราคาต่อ kg ใส่แท็บ Cash / Mart / Line OA / E Com (คอลัมน์ E และ F) → ดาวน์โหลดไฟล์ใหม่</p></div>
+</header>
 <main>
-<section class="card"><h2><b>1</b>อัปโหลดไฟล์ราคาต้นทุน</h2>
-<div class="drop" id="drop">📂 ลากไฟล์ราคาต้นทุน .xlsx มาวาง หรือคลิกเพื่อเลือก<div class="hint">อ่าน Item Code / Description / Unit / Pack size / Cost Per Kg · คำนวณเฉพาะสินค้าที่ขายหน้าร้าน (อยู่ในฐานข้อมูลสินค้าหน้าร้าน)</div></div>
-<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden><input type="file" id="dbf" accept=".xlsx,.xls" hidden>
-<div class="bar"><label>รอบราคา <input id="month" placeholder="เช่น ธ.ค. 2026" style="width:140px"></label><button class="o" id="demo">ลองด้วยข้อมูลตัวอย่าง</button><button class="o" id="dbb">อัปเดตฐานข้อมูลหน้าร้าน (ไฟล์)</button><span class="hint" id="src"></span></div>
-<div class="hint" id="dbi"></div></section>
+  <section class="card">
+    <h2><span class="step">1</span> เลือกไฟล์ Price List (.xlsx)</h2>
+    <div id="drop" class="drop"><b>แตะเพื่อเลือกไฟล์</b> หรือลากไฟล์มาวางตรงนี้<br><small class="mute">ไฟล์ถูกประมวลผลในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ไหน</small></div>
+    <input id="file" type="file" accept=".xlsx" class="hidden">
+    <p id="fileInfo" class="hint"></p>
+  </section>
 
-<section class="card"><h2><b>2</b>ตั้งค่าการคำนวณ</h2>
-<div class="grid">
-<div><h3>ค่า Fix Cost (บวกเข้าต้นทุนต่อแพ็ค)</h3><div id="fx"></div><div class="hint">เลือก % ของต้นทุน หรือบาท/แพ็ค · ค่าตัวอย่าง</div></div>
-<div><h3>% บวกเพิ่ม · ชื่อ Price List ใน SAP</h3><div id="mk"></div><div class="hint">% เป็นค่าตัวอย่าง · ชื่อ Price List ให้แก้ให้ตรงกับ SAP (มีแค่ 05_LineOA_Gross ที่ยืนยันจากไฟล์ตัวอย่าง)</div></div>
-<div><h3>กติการาคา</h3>
-<div class="row"><span>ไม่ปรับราคา ถ้าต้นทุน/แพ็คเปลี่ยนไม่เกิน (บาท)</span><input type="number" id="tol" step="0.5"></div>
-<div class="hint">ราคาแพ็ค &lt; 200 ลงท้าย 0/5 · ≥ 200 ลงท้าย 9 · ราคา/กก. ที่ส่ง SAP = ราคาแพ็ค ÷ น้ำหนักแพ็ค (ไม่ปัดเศษ)</div>
-<div class="row"><span>การปัดราคาแพ็ค</span><select id="rm"><option value="up">ปัดขึ้น</option><option value="near">ใกล้เคียงที่สุด</option></select></div></div>
-<div><h3>ข้อยกเว้นรายสินค้า</h3><div id="ov"></div><div class="hint">สินค้าที่ต้นทุนในไฟล์เป็นราคาต่อ N ชิ้น (เช่น ใบงาเกาหลี = ต่อ 100 ชิ้น) ระบบหารด้วย N แล้วคูณจำนวนชิ้นในแพ็ค · ราคาส่ง SAP เป็นต่อชิ้น</div></div>
-</div></section>
+  <section class="card hidden" id="mapCard">
+    <h2><span class="step">2</span> ตรวจการตั้งค่า</h2>
+    <p class="hint" style="margin-top:-4px">แอพเดาให้อัตโนมัติจากหัวตาราง ถ้าไฟล์เดือนไหนคอลัมน์ย้าย ให้เปลี่ยนตรงนี้ (ข้อความใต้ช่องคือหัวตารางของคอลัมน์ที่เลือก)</p>
+    <div class="grid" id="srcGrid"></div>
+    <h3 style="font-size:15px;margin:16px 0 8px">แท็บปลายทาง (ใส่ราคาที่คอลัมน์ E และ F, จับคู่รหัสที่คอลัมน์ A)</h3>
+    <div class="grid" id="dstGrid"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="runBtn">คำนวณ</button>
+      <span id="runMsg" class="hint"></span>
+    </div>
+  </section>
 
-<section class="card"><h2><b>3</b>ผลลัพธ์ราคา</h2>
-<div class="bar" id="chips"></div>
-<div class="bar"><div class="tabs" id="tabs"></div><span class="sp"></span><input id="q" placeholder="🔍 ค้นหารหัส/ชื่อสินค้า"></div>
-<div class="wrap"><table id="tb"></table></div>
-<div class="bar"><button id="xl">⬇ Excel สรุป (ธีมเขียว)</button><button class="o" id="pt">🖨 พิมพ์ฟอร์ม</button><button class="o" id="sv">✔ บันทึกเป็นราคาเดือนฐาน</button><span class="hint" id="basei">เดือนหน้าระบบเทียบต้นทุนกับราคาเดือนฐานที่บันทึกไว้ในชีตกลาง (แท็บ ราคาประจำเดือน)</span></div></section>
+  <section class="card hidden" id="resCard">
+    <h2><span class="step">3</span> ผลลัพธ์</h2>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="dlBtn">ดาวน์โหลดไฟล์ .xlsx</button>
+      <small class="mute">แถวที่ต้องแก้เอง จะถูกปล่อยว่างและไฮไลต์สีเหลืองในไฟล์</small>
+    </div>
+    <div class="tabs" id="filterTabs"></div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </section>
 
-<section class="card"><h2><b>4</b>ไฟล์อัปโหลด SAP และข้อความคัดลอก (แยกตามแพลตฟอร์ม)</h2>
-<div class="hint">ข้อความ: รหัสสินค้า [Tab] ราคา/หน่วย (กก. หรือ ชิ้น) · ไฟล์ Excel คอลัมน์เหมือนไฟล์ตัวอย่างที่ต้องอัป · 🧾 ส่งเป็นฐานราคา POS = ใช้ราคาแพ็คของแพลตฟอร์มนั้นเป็นราคาขายในแอปขายหน้าร้าน (ทุกสาขา)</div>
-<div class="grid" id="saps" style="margin-top:10px"></div></section>
+  <section class="card hidden" id="platCard">
+    <h2><span class="step">4</span> อัปเดตราคาแพลตฟอร์ม</h2>
+    <p class="hint" style="margin-top:-4px">เลือกไฟล์ที่ดึงมาจากแต่ละแพลตฟอร์ม (Export ล่าสุด) → แอพจับคู่ด้วยรหัส FG แล้วเปลี่ยนเฉพาะช่องราคา ราคาแต่ละแพลตฟอร์ม: Shopee / Lazada / TikTok = E Com · LINE SHOPPING = Line OA · Grab / LINE MAN = Mart (LINE MAN ไม่มีไฟล์นำเข้า → แอพเติมคอลัมน์ "ราคาใหม่" ให้ไปแก้ในเว็บ) — ใช้คอลัมน์ที่เลือกในขั้น 2 / แถวที่จับคู่ไม่ได้จะคงราคาเดิมไว้ ไม่แก้</p>
+    <label class="f" style="max-width:300px">การปัดราคา<select id="rnd"><option value="up">ปัดขึ้นเป็นบาทเต็ม</option><option value="near">ปัดใกล้สุดเป็นบาทเต็ม</option><option value="none">ไม่ปัด (ทศนิยม 2 ตำแหน่ง)</option></select></label>
+    <div class="stats" id="platGrid" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px"><button class="ghost" id="csvBtn">ดาวน์โหลดตารางราคาทุกช่องทาง (.csv)</button></div>
+    <div class="tabs" id="platTabs"></div>
+    <div class="tablewrap"><table id="platTbl"></table></div>
+  </section>
 </main>
-<div id="pa"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script id="core">
+/* ================= ZIP (no libraries) ================= */
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function streamThrough(u8, ts) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ts)).arrayBuffer()); }
+
+async function readZip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('ไม่ใช่ไฟล์ .xlsx ที่ถูกต้อง');
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+  const dec = new TextDecoder(); const entries = [];
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('โครงสร้างไฟล์เสีย');
+    const e = {
+      flags: dv.getUint16(p + 8, true), method: dv.getUint16(p + 10, true), time: dv.getUint16(p + 12, true), date: dv.getUint16(p + 14, true),
+      crc: dv.getUint32(p + 16, true), csize: dv.getUint32(p + 20, true), usize: dv.getUint32(p + 24, true)
+    };
+    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    e.name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+    e.raw = u8.subarray(start, start + e.csize);
+    entries.push(e); p += 46 + nl + el + cl;
+  }
+  return entries;
+}
+async function entryBytes(e) {
+  if (e.method === 0) return e.raw;
+  if (e.method === 8) return streamThrough(e.raw, new DecompressionStream('deflate-raw'));
+  throw new Error('รูปแบบบีบอัดไม่รองรับ: ' + e.method);
+}
+async function setEntryBytes(e, data) {
+  e.crc = crc32(data); e.usize = data.length;
+  if (typeof CompressionStream !== 'undefined') { e.raw = await streamThrough(data, new CompressionStream('deflate-raw')); e.method = 8; }
+  else { e.raw = data; e.method = 0; }
+  e.csize = e.raw.length;
+}
+function writeZip(entries) {
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  for (const e of entries) {
+    const name = enc.encode(e.name); const utf = /[^\x00-\x7f]/.test(e.name) ? 0x0800 : 0;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, utf, true); lh.setUint16(8, e.method, true);
+    lh.setUint16(10, e.time, true); lh.setUint16(12, e.date, true); lh.setUint32(14, e.crc, true); lh.setUint32(18, e.csize, true);
+    lh.setUint32(22, e.usize, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, e.raw);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, utf, true); ch.setUint16(10, e.method, true);
+    ch.setUint16(12, e.time, true); ch.setUint16(14, e.date, true); ch.setUint32(16, e.crc, true); ch.setUint32(20, e.csize, true); ch.setUint32(24, e.usize, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    off += 30 + name.length + e.raw.length;
+  }
+  const cdSize = central.reduce((s, a) => s + a.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+/* ================= XLSX helpers ================= */
+const unxml = s => s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, g) => {
+  const k = g.toLowerCase();
+  if (k[0] === '#') return String.fromCodePoint(k[1] === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+  return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[k];
+});
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s, n) => { const m = new RegExp('\\b' + n + '="([^"]*)"').exec(s); return m ? unxml(m[1]) : null; };
+const colIdx = c => { let n = 0; for (const ch of c) n = n * 26 + ch.charCodeAt(0) - 64; return n; };
+const colName = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+const textOf = x => { let s = ''; x.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '').replace(/<t\b[^>]*>([\s\S]*?)<\/t>/g, (m, t) => { s += unxml(t); }); return s; };
+const ROW_RE = /<row\b([^>]*?)(\/>|>([\s\S]*?)<\/row>)/g;
+const CELL_RE = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+
+class Book {
+  static async open(buf) {
+    const b = new Book(); b.entries = await readZip(buf); b.cache = {};
+    const wb = await b.text('xl/workbook.xml'); const rels = await b.text('xl/_rels/workbook.xml.rels');
+    const relMap = {}; rels.replace(/<Relationship\b[^>]*>/g, r => { relMap[attr(r, 'Id')] = attr(r, 'Target'); });
+    b.sheets = []; wb.replace(/<sheet\b[^>]*>/g, s => {
+      let t = relMap[attr(s, 'r:id')] || ''; t = t.startsWith('/') ? t.slice(1) : 'xl/' + t;
+      b.sheets.push({ name: attr(s, 'name'), path: t.replace(/\/\.\//g, '/') });
+    });
+    const ss = b.entry('xl/sharedStrings.xml') ? await b.text('xl/sharedStrings.xml') : '';
+    b.ss = []; ss.replace(/<si>([\s\S]*?)<\/si>|<si\/>/g, (m, x) => { b.ss.push(x ? textOf(x) : ''); });
+    return b;
+  }
+  entry(n) { return this.entries.find(e => e.name === n); }
+  async text(n) { if (!(n in this.cache)) this.cache[n] = new TextDecoder().decode(await entryBytes(this.entry(n))); return this.cache[n]; }
+  async setText(n, s) { this.cache[n] = s; await setEntryBytes(this.entry(n), new TextEncoder().encode(s)); }
+  cellValue(attrs, inner) {
+    const t = attr(attrs, 't'); inner = inner || '';
+    if (t === 'inlineStr') return textOf(inner);
+    const v = /<v>([\s\S]*?)<\/v>/.exec(inner); if (!v) return null;
+    if (t === 's') return this.ss[+v[1]] ?? '';
+    if (t === 'str' || t === 'e') return unxml(v[1]);
+    if (t === 'b') return v[1] === '1';
+    const n = parseFloat(v[1]); return isNaN(n) ? unxml(v[1]) : n;
+  }
+  /** returns Map(rowNum -> Map(colNum -> value)) */
+  async grid(path) {
+    const xml = await this.text(path); const rows = new Map();
+    for (const m of xml.matchAll(ROW_RE)) {
+      const r = +attr(m[1], 'r'); const cells = new Map();
+      if (m[3]) for (const c of m[3].matchAll(CELL_RE)) {
+        const ref = attr(c[1], 'r'); if (!ref) continue;
+        const v = this.cellValue(c[1], c[2]); if (v !== null && v !== '') cells.set(colIdx(ref.replace(/\d+/g, '')), v);
+      }
+      rows.set(r, cells);
+    }
+    return rows;
+  }
+}
+
+const normCode = v => v == null ? '' : String(v).replace(/[ \s]+/g, ' ').trim();
+const isNum = v => typeof v === 'number' && isFinite(v);
+const fmtPrice = x => 'THB ' + x.toFixed(2);
+
+const CHANNELS = [
+  { key: 'cash', label: 'Cash', re: /^\s*cash\s*$/i, defCol: 'I', defTab: 2 },
+  { key: 'mart', label: 'Mart (Grab / Line Mart)', re: /grab|line\s*mart/i, defCol: 'J', defTab: 3 },
+  { key: 'line', label: 'Line OA (Line Shopping)', re: /line\s*shop/i, defCol: 'L', defTab: 4 },
+  { key: 'ecom', label: 'E Com (Shopee / Lazada / TikTok)', re: /shopee|lazada|tiktok/i, defCol: 'N', defTab: 5 },
+];
+
+/** Auto-detect header row and columns on the main tab. */
+function detectSource(grid) {
+  const res = { headerRow: 4, code: colIdx('B'), pack: colIdx('F') };
+  CHANNELS.forEach(c => res[c.key] = colIdx(c.defCol));
+  for (let r = 1; r <= 15; r++) {
+    const row = grid.get(r); if (!row) continue;
+    const find = re => { for (const [c, v] of [...row].sort((a, b) => a[0] - b[0])) if (typeof v === 'string' && re.test(v)) return c; return null; };
+    const code = find(/item\s*code|รหัสสินค้า/i);
+    if (code) {
+      res.headerRow = r; res.code = code;
+      res.pack = find(/pack\s*size|แพ[คก]ไซ/i) ?? res.pack;
+      CHANNELS.forEach(c => { const f = find(c.re); if (f) res[c.key] = f; });
+      break;
+    }
+  }
+  return res;
+}
+
+/** Build the plan: what to write in each target row. */
+function buildPlan(srcGrid, cfg, dstGrids) {
+  const items = new Map(); const count = new Map();
+  for (const [r, row] of srcGrid) {
+    if (r <= cfg.headerRow) continue;
+    const code = normCode(row.get(cfg.code)); if (!code) continue;
+    count.set(code, (count.get(code) || 0) + 1);
+    items.set(code, { pack: row.get(cfg.pack), row: r, prices: Object.fromEntries(CHANNELS.map(c => [c.key, row.get(cfg[c.key])])) });
+  }
+  const plans = [];
+  CHANNELS.forEach((ch, i) => {
+    const grid = dstGrids[i]; const tcount = new Map(); const rows = [];
+    for (const [r, row] of grid) if (r > 1) { const c = normCode(row.get(1)); if (c) tcount.set(c, (tcount.get(c) || 0) + 1); }
+    const stat = { changed: 0, same: 0, blank: 0 };
+    for (const [r, row] of grid) {
+      if (r <= 1) continue;
+      const code = normCode(row.get(1)); if (!code) continue;
+      const oldE = row.get(5) ?? null, oldF = row.get(6) ?? null; const name = row.get(2) ?? '';
+      const it = items.get(code); let reason = null, val = null, perPack = null, pack = null;
+      if (count.get(code) > 1) reason = 'รหัสซ้ำในแท็บ 1';
+      else if (tcount.get(code) > 1) reason = 'รหัสซ้ำในแท็บนี้';
+      else if (!it) reason = 'ไม่มีรหัสนี้ในแท็บ 1';
+      else {
+        pack = it.pack; perPack = it.prices[ch.key];
+        if (!isNum(pack) || pack <= 0) reason = 'ไม่มีแพคไซส์';
+        else if (!isNum(perPack) || perPack <= 0) reason = 'ไม่มีราคา';
+        else val = fmtPrice(perPack / pack);
+      }
+      if (val) {
+        if (oldE === val && oldF === val) { stat.same++; rows.push({ r, code, name, oldE, val, pack, perPack, kind: 'same' }); }
+        else { stat.changed++; rows.push({ r, code, name, oldE, val, pack, perPack, kind: 'changed', write: val }); }
+      } else if (oldE != null || oldF != null) {
+        stat.blank++; rows.push({ r, code, name, oldE, reason, pack, perPack, kind: 'blank', write: null });
+      }
+    }
+    plans.push({ ch, rows, stat });
+  });
+  return plans;
+}
+
+/** Apply the plan to the workbook XML, touching only E/F cells of target rows. */
+async function applyPlan(book, plans, dstPaths) {
+  // style: yellow fill cloned from each cell's existing style
+  let st = await book.text('xl/styles.xml');
+  const fillsM = /<fills\b[^>]*count="(\d+)"[^>]*>([\s\S]*?)<\/fills>/.exec(st);
+  const fillId = fillsM ? +fillsM[1] : 0;
+  const xfsM = /<cellXfs\b[^>]*count="(\d+)"[^>]*>([\s\S]*?)<\/cellXfs>/.exec(st);
+  const xfs = xfsM ? [...xfsM[2].matchAll(/<xf\b[^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g)].map(m => m[0]) : ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+  const added = []; const hlMap = new Map();
+  const hlStyle = s => {
+    s = s ? +s : 0; if (hlMap.has(s)) return hlMap.get(s);
+    let x = xfs[s] || xfs[0];
+    x = /fillId="/.test(x) ? x.replace(/fillId="\d+"/, `fillId="${fillId}"`) : x.replace('<xf ', `<xf fillId="${fillId}" `);
+    x = /applyFill="/.test(x) ? x.replace(/applyFill="\w+"/, 'applyFill="1"') : x.replace('<xf ', '<xf applyFill="1" ');
+    const idx = xfs.length + added.length; added.push(x); hlMap.set(s, idx); return idx;
+  };
+  let formulaHit = false;
+  for (let i = 0; i < plans.length; i++) {
+    const todo = new Map(plans[i].rows.filter(x => x.kind !== 'same').map(x => [x.r, x]));
+    if (!todo.size) continue;
+    const xml = await book.text(dstPaths[i]);
+    const out = xml.replace(ROW_RE, (whole, rattrs, tail, body) => {
+      const r = +attr(rattrs, 'r'); const job = todo.get(r); if (!job) return whole;
+      const cells = []; const old = {};
+      for (const c of (body || '').matchAll(CELL_RE)) {
+        const ref = attr(c[1], 'r'); const col = colIdx(ref.replace(/\d+/g, ''));
+        if (col === 5 || col === 6) { old[col] = c; if (/<f[\s>]/.test(c[2] || '')) formulaHit = true; }
+        else cells.push({ col, xml: c[0] });
+      }
+      for (const col of [5, 6]) {
+        const s = old[col] ? attr(old[col][1], 's') : null; const ref = colName(col) + r;
+        const x = job.write == null
+          ? `<c r="${ref}" s="${hlStyle(s)}"/>`
+          : `<c r="${ref}"${s ? ` s="${s}"` : ''} t="inlineStr"><is><t>${esc(job.write)}</t></is></c>`;
+        cells.push({ col, xml: x });
+      }
+      cells.sort((a, b) => a.col - b.col);
+      return `<row${rattrs}>${cells.map(c => c.xml).join('')}</row>`;
+    });
+    await book.setText(dstPaths[i], out);
+  }
+  if (added.length) {
+    if (fillsM) st = st.replace(fillsM[0], fillsM[0].replace(/count="\d+"/, `count="${fillId + 1}"`).replace('</fills>', '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill></fills>'));
+    st = st.replace(xfsM[0], xfsM[0].replace(/count="\d+"/, `count="${xfs.length + added.length}"`).replace('</cellXfs>', added.join('') + '</cellXfs>'));
+    await book.setText('xl/styles.xml', st);
+  }
+  if (formulaHit && book.entry('xl/calcChain.xml')) { // let Excel rebuild the formula chain
+    book.entries = book.entries.filter(e => e.name !== 'xl/calcChain.xml');
+    await book.setText('[Content_Types].xml', (await book.text('[Content_Types].xml')).replace(/<Override[^>]*calcChain[^>]*\/>/, ''));
+    await book.setText('xl/_rels/workbook.xml.rels', (await book.text('xl/_rels/workbook.xml.rels')).replace(/<Relationship[^>]*calcChain[^>]*\/>/, ''));
+  }
+  return writeZip(book.entries);
+}
+
+/* ================= Platform price update (plan B) ================= */
+const PLATFORMS = [
+  { key: 'shopee', label: 'Shopee', ch: 'ecom', sheet: 0, start: 7, dec: false, h: { code: /parent_sku/, code2: /variation_sku/, price: /variation_price/, name: /product_name/, vari: /variation_name/ } },
+  { key: 'lazada', label: 'Lazada', ch: 'ecom', sheet: 'template', start: 5, dec: true, h: { code: /^SellerSKU$/i, price: /^ราคา$/, name: /^ชื่อสินค้า$/ } },
+  { key: 'tiktok', label: 'TikTok', ch: 'ecom', sheet: 'template', start: 6, dec: false, h: { code: /^seller_sku$/, price: /^price$/, name: /^product_name$/, vari: /^variation_value$/ } },
+  // LINE SHOPPING (MyShop > ทำเป็นชุด) · ราคาแท็บ Line OA · ราคาเป็นข้อความ 2 ตำแหน่ง เช่น 165.00
+  { key: 'lineshop', label: 'LINE SHOPPING', ch: 'line', sheet: 0, start: 2, dec: true, h: { code: /^รหัสสินค้า/, code2: /^รหัสตัวเลือกสินค้า/, price: /^ราคาสินค้า/, name: /^ชื่อสินค้า/, vari: /^ตัวเลือกสินค้า 1/, disc: /^ส่วนลดสินค้า/ } },
+  // Grab Merchant (ไฟล์ CSV) · ราคาแท็บ Mart · แถว 1 หัวคอลัมน์ แถว 2 คำอธิบาย (ห้ามลบ) ข้อมูลเริ่มแถว 3
+  // LINE MAN (Wongnai Merchant) ไม่มีปุ่ม Export → ใช้สคริปต์ดึงเมนูเป็น CSV · ราคาแท็บ Mart · ไม่มีช่อง SKU จึงหารหัส FG จากชื่อ (หรือชื่อตรงกับ Price List)
+  // ผลลัพธ์: ไฟล์เดิม + เติมคอลัมน์ "ราคาใหม่" เฉพาะรายการที่ต้องเปลี่ยน (ไว้ใช้แก้ในเว็บ LINE MAN ทีละรายการ)
+  { key: 'lineman', label: 'LINE MAN', ch: 'mart', csv: true, byName: true, start: 2, dec: false, h: { price: /^ราคา$/, name: /^ชื่อสินค้า$/, name2: /^ชื่อ\s*\(EN\)$/i, out: /^ราคาใหม่$/ } },
+  { key: 'grab', label: 'Grab', ch: 'mart', csv: true, start: 3, dec: false, h: { code: /^\*?SKUNumber$/i, code2: /^\*?BarcodeNumber$/i, price: /^\*Price$/i, name: /^\*ItemName$/i } },
+];
+const WONGNAI_SCRIPT = "// ดึงรายการสินค้าทั้งหมดจาก Wongnai Merchant Portal → ไฟล์ CSV (เปิดใน Excel/Google Sheets ได้, ภาษาไทยไม่เพี้ยน)\n// วิธีใช้: เปิดหน้า https://merchant.wongnai.com/businesses/<รหัสร้าน>/menu แล้วล็อกอินไว้\n//         กด F12 → แท็บ Console → วางโค้ดนี้ทั้งหมด → Enter\n// จะได้ไฟล์ wongnai_menu_<รหัสร้าน>_<วันที่>.csv ในโฟลเดอร์ Downloads\n// หมายเหตุ: ถ้า Wongnai อัปเดตเว็บแล้ว hash ด้านล่างอาจเปลี่ยน → สคริปต์จะแจ้ง error ให้หา hash ใหม่\n(async () => {\n  const API = 'https://rms-gateway.wongnai.com/graphql';\n  const HASH = {\n    menuItems:  '26d2378baa24724cbaa5a9acd5171dd8d69e21a6219336e9eaa75145d78d5b90',\n    menuGroups: null, // หาอัตโนมัติด้านล่าง\n  };\n  const token = localStorage.getItem('wma-token');\n  if (!token) return alert('ไม่พบ token — กรุณาล็อกอิน Merchant Portal ก่อน');\n  const userId = Number(JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub);\n  const m = location.pathname.match(/businesses\\/(\\d+)/);\n  const businessId = Number(m ? m[1] : localStorage.getItem('merchant:last-visited-business-id'));\n\n  // หา hash ของ menuGroups จากไฟล์ JS ของเว็บ (ใช้ชื่อหมวดหมู่)\n  for (const u of performance.getEntriesByType('resource').map(e => e.name).filter(n => /static\\/js\\/.*\\.js$/.test(n))) {\n    try {\n      const t = await (await fetch(u)).text();\n      const mm = t.match(/\"menuGroups\":\"([0-9a-f]{64})\"/);\n      const mi = t.match(/\"menuItems\":\"([0-9a-f]{64})\"/);\n      if (mm) HASH.menuGroups = mm[1];\n      if (mi) HASH.menuItems = mi[1];\n      if (mm) break;\n    } catch (e) {}\n  }\n\n  const q = async (op, hash) => {\n    const r = await fetch(API, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },\n      body: JSON.stringify({ operationName: op, variables: { userId, businessId },\n        extensions: { persistedQuery: { version: 1, sha256Hash: hash } } }),\n    });\n    const j = await r.json();\n    if (j.errors) throw new Error(op + ': ' + JSON.stringify(j.errors));\n    return j.data.my.menu;\n  };\n\n  const items = (await q('menuItems', HASH.menuItems)).items.data;\n  const groupName = {};\n  if (HASH.menuGroups) {\n    (await q('menuGroups', HASH.menuGroups)).groups.data.forEach(g => (groupName[g.id] = g.name.primary));\n  }\n\n  const cols = ['id', 'ชื่อสินค้า', 'ชื่อ (EN)', 'หมวดหมู่', 'ราคา', 'ราคาหน้าร้าน', 'ราคารับเอง',\n    'สถานะ', 'สินค้าหมด', 'ราคาใหม่'];\n  const esc = v => { const s = v == null ? '' : String(v).trim(); return /[\",\\n]/.test(s) ? '\"' + s.replace(/\"/g, '\"\"') + '\"' : s; };\n  const rows = items.map(i => [\n    i.id,\n    i.name && i.name.thai || i.name && i.name.primary,\n    i.name && i.name.english,\n    (i.menuGroupIds || []).map(id => groupName[id] || id).join(' | '),\n    i.price && i.price.exact,\n    i.offlinePrice && (i.offlinePrice.exact ?? i.offlinePrice),\n    i.selfPickupPrice && (i.selfPickupPrice.exact ?? i.selfPickupPrice),\n    i.menuStatus === 'AVAILABLE' ? 'เปิดขาย' : i.menuStatus === 'SUSPENDED' ? 'ปิดขาย' : i.menuStatus,\n    i.outOfStock ? 'หมด' : '',\n    '',\n  ]);\n  const csv = '﻿' + [cols, ...rows].map(r => r.map(esc).join(',')).join('\\r\\n');\n  const a = document.createElement('a');\n  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));\n  a.download = `wongnai_menu_${businessId}_${new Date().toISOString().slice(0, 10)}.csv`;\n  a.click();\n  console.log(`ส่งออก ${items.length} รายการ เรียบร้อย`);\n})();\n";
+const WONGNAI_UPDATE = "// อัปเดตราคาสินค้า Wongnai / LINE MAN จากไฟล์ CSV (ไฟล์ที่ export ออกมา แล้วกรอกคอลัมน์ \"ราคาใหม่\")\n// วิธีใช้: เปิดหน้า https://merchant.wongnai.com/businesses/<รหัสร้าน>/menu (ล็อกอินไว้ และเลือกสาขาให้ตรงกับไฟล์)\n//         กด F12 → Console → วางโค้ดนี้ → Enter → เลือกไฟล์ CSV → ตรวจรายการ → กด \"ยืนยันอัปเดต\"\n// - แก้เฉพาะ \"ราคาเดลิเวอรี่\" (ราคาหลัก) ของแถวที่กรอกราคาใหม่และราคาต่างจากเดิม\n// - ข้อมูลอื่นของสินค้า (ชื่อ รูป หมวด สถานะ ราคาหน้าร้าน ฯลฯ) ส่งค่าเดิมกลับไปเหมือนตอนกดบันทึกในเว็บ\n// - ต้องมีคอลัมน์ \"id\" และ \"ราคาใหม่\" (หัวคอลัมน์ตามไฟล์ export)\n(async () => {\n  const API = 'https://rms-gateway.wongnai.com/graphql';\n  const H = {\n    menuItems: '26d2378baa24724cbaa5a9acd5171dd8d69e21a6219336e9eaa75145d78d5b90',\n    menuItemUpdate: '0f994a26b5ddba34791563c4a1bb93e8b6986f314fa9615882b35d3725633599',\n  };\n  // ถ้า Wongnai อัปเดตเว็บ ให้ลองหา hash ใหม่จากไฟล์ JS ของหน้าเว็บ\n  for (const u of performance.getEntriesByType('resource').map(e => e.name).filter(n => /static\\/js\\/.*\\.js$/.test(n))) {\n    try {\n      const t = await (await fetch(u)).text();\n      const a = t.match(/\"menuItems\":\"([0-9a-f]{64})\"/), b = t.match(/\"menuItemUpdate\":\"([0-9a-f]{64})\"/);\n      if (a && b) { H.menuItems = a[1]; H.menuItemUpdate = b[1]; break; }\n    } catch (e) {}\n  }\n\n  const token = localStorage.getItem('wma-token');\n  if (!token) return console.error('ไม่พบ token — กรุณาล็อกอินก่อน');\n  const userId = Number(JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub);\n  const businessId = Number((location.pathname.match(/businesses\\/(\\d+)/) || [])[1] || localStorage.getItem('merchant:last-visited-business-id'));\n\n  const gql = async (op, hash, variables) => {\n    const r = await fetch(API, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('wma-token') },\n      body: JSON.stringify({ operationName: op, variables, extensions: { persistedQuery: { version: 1, sha256Hash: hash } } }),\n    });\n    const j = await r.json();\n    if (j.errors) throw new Error(j.errors.map(e => e.message).join('; '));\n    return j.data;\n  };\n\n  // ---------- อ่าน CSV ----------\n  const parseCSV = text => {\n    text = text.replace(/^﻿/, '');\n    const rows = []; let row = [], cell = '', q = false;\n    for (let i = 0; i < text.length; i++) {\n      const c = text[i];\n      if (q) { if (c === '\"') { if (text[i + 1] === '\"') { cell += '\"'; i++; } else q = false; } else cell += c; }\n      else if (c === '\"') q = true;\n      else if (c === ',') { row.push(cell); cell = ''; }\n      else if (c === '\\n' || c === '\\r') { if (c === '\\r' && text[i + 1] === '\\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }\n      else cell += c;\n    }\n    if (cell || row.length) { row.push(cell); rows.push(row); }\n    const head = rows.shift().map(h => h.trim());\n    return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));\n  };\n  const pickFile = () => new Promise(res => {\n    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.csv,text/csv' });\n    inp.onchange = () => res(inp.files[0]); inp.click();\n  });\n\n  // ---------- หน้าต่างแสดงผล ----------\n  const box = document.createElement('div');\n  box.style.cssText = 'position:fixed;inset:5% 10%;z-index:99999;background:#fff;border:2px solid #ff6b00;border-radius:12px;box-shadow:0 10px 40px #0005;padding:16px;font:14px sans-serif;display:flex;flex-direction:column;gap:8px';\n  box.innerHTML = '<b style=\"font-size:18px\">อัปเดตราคา Wongnai / LINE MAN<\/b><div id=\"wpu-msg\">กำลังเลือกไฟล์ CSV…<\/div><div id=\"wpu-list\" style=\"flex:1;overflow:auto;border:1px solid #ddd;border-radius:8px\"><\/div><div style=\"display:flex;gap:8px;justify-content:flex-end\"><button id=\"wpu-close\">ปิด<\/button><button id=\"wpu-go\" disabled style=\"background:#ff6b00;color:#fff;border:0;padding:6px 16px;border-radius:6px\">ยืนยันอัปเดต<\/button><\/div>';\n  document.body.appendChild(box);\n  const $ = s => box.querySelector(s);\n  $('#wpu-close').onclick = () => box.remove();\n\n  const file = await pickFile();\n  if (!file) return box.remove();\n  const csv = parseCSV(await file.text());\n  // ไฟล์จากแอพราคาต่อ KG (LINEMAN_price_update_*.csv) ใช้ได้เลย — มีคอลัมน์ id กับ ราคาใหม่ เหมือนไฟล์ export\n  if (!csv.length || !('id' in csv[0]) || !('ราคาใหม่' in csv[0])) {\n    $('#wpu-msg').textContent = 'ไฟล์ต้องมีคอลัมน์ \"id\" และ \"ราคาใหม่\" (ใช้ไฟล์จากสคริปต์ export)';\n    return;\n  }\n\n  $('#wpu-msg').textContent = 'กำลังโหลดข้อมูลสินค้าปัจจุบัน…';\n  const items = (await gql('menuItems', H.menuItems, { userId, businessId })).my.menu.items.data;\n  const byId = Object.fromEntries(items.map(i => [i.id, i]));\n\n  const changes = [], problems = [];\n  for (const r of csv) {\n    if (r['ราคาใหม่'] === '') continue;\n    const np = Number(r['ราคาใหม่'].replace(/[,฿\\s]/g, ''));\n    const it = byId[r.id];\n    if (!it) { problems.push(`${r['ชื่อสินค้า'] || r.id}: ไม่พบสินค้านี้ในสาขานี้`); continue; }\n    if (!Number.isFinite(np) || np <= 0) { problems.push(`${it.name.primary}: ราคาใหม่ \"${r['ราคาใหม่']}\" ไม่ถูกต้อง`); continue; }\n    if (it.forbidWmaChange) { problems.push(`${it.name.primary}: สินค้านี้ถูกล็อกไม่ให้แก้ในเว็บ`); continue; }\n    if (it.price && it.price.exact === np) continue;\n    changes.push({ it, np });\n  }\n\n  $('#wpu-msg').innerHTML = `จะเปลี่ยนราคา <b>${changes.length}<\/b> รายการ` + (problems.length ? ` · ข้ามไป ${problems.length} รายการ` : '');\n  $('#wpu-list').innerHTML = '<table style=\"width:100%;border-collapse:collapse\">' +\n    changes.map((c, k) => `<tr id=\"wpu-r${k}\" style=\"border-bottom:1px solid #eee\"><td style=\"padding:4px 8px\">${c.it.name.primary}<\/td><td style=\"text-align:right\">${c.it.price ? c.it.price.exact : '-'}<\/td><td>→<\/td><td style=\"text-align:right;font-weight:bold\">${c.np}<\/td><td class=\"st\" style=\"padding:0 8px\"><\/td><\/tr>`).join('') +\n    problems.map(p => `<tr><td colspan=\"5\" style=\"color:#c00;padding:4px 8px\">⚠ ${p}<\/td><\/tr>`).join('') + '<\/table>';\n  if (!changes.length) return;\n  $('#wpu-go').disabled = false;\n\n  $('#wpu-go').onclick = async () => {\n    $('#wpu-go').disabled = true; $('#wpu-close').disabled = true;\n    let ok = 0, fail = 0;\n    for (let k = 0; k < changes.length; k++) {\n      const { it, np } = changes[k];\n      const st = $(`#wpu-r${k} .st`); st.textContent = '…';\n      const strip = o => o && { primary: o.primary || '', thai: o.thai || '', english: o.english || '' };\n      const menu = {\n        id: it.id, menuStatus: it.menuStatus, restaurantId: businessId,\n        name: strip(it.name), description: strip(it.description) || { primary: '', thai: '', english: '' },\n        price: np,\n        offlinePrice: it.offlinePrice ? it.offlinePrice.exact : undefined,\n        selfPickupPrice: it.selfPickupPrice ? it.selfPickupPrice.exact : undefined,\n        selfPickupAvailable: it.selfPickupAvailable, deliveryAvailable: it.deliveryAvailable, offlineAvailable: it.offlineAvailable,\n        recommended: it.recommended, menuGroupIds: it.menuGroupIds, outOfStock: it.outOfStock,\n        // ใช้ค่าเดิมของสินค้าถ้ามี (กันไปเปลี่ยนการซ่อน/สี/VAT ของสินค้าโดยไม่ตั้งใจ)\n        hideFromWongnai: it.hideFromWongnai ?? false, color: it.color ?? '', nonVat: it.nonVat ?? false,\n        propertyIds: (it.properties || []).map(p => p.id),\n        selectedDefaultPhotoId: it.image ? it.image.id : undefined, photoId: it.image ? it.image.id : undefined,\n      };\n      const channels = (it.multiChannels || []).map(c => ({ active: c.active, id: c.id, price: c.channelPrice }));\n      try {\n        const d = await gql('menuItemUpdate', H.menuItemUpdate, { in: { menu, channels, userId } });\n        const got = d.menuItemUpdate.menu.price.exact;\n        if (got !== np) throw new Error('ราคาที่บันทึกได้ = ' + got);\n        st.textContent = '✅'; ok++;\n      } catch (e) { st.textContent = '❌ ' + e.message; st.style.color = '#c00'; fail++; }\n      await new Promise(r => setTimeout(r, 400));\n    }\n    $('#wpu-msg').innerHTML = `เสร็จแล้ว: สำเร็จ <b>${ok}<\/b> · ไม่สำเร็จ <b>${fail}<\/b> — รีเฟรชหน้าเพื่อดูราคาใหม่`;\n    $('#wpu-close').disabled = false;\n  };\n})();\n";
+const CH_LABEL = { ecom: 'E Com', line: 'Line OA', mart: 'Mart', cash: 'Cash' };
+/* ---- CSV (Grab): อ่าน/เขียนแบบคงรูปเดิม — จำว่าช่องไหนมีเครื่องหมายคำพูด ---- */
+function csvParse(text) {
+  const rows = []; let row = [], f = '', q = false, quoted = false, i = 0;
+  const push = () => { row.push({ v: f, q: quoted }); f = ''; quoted = false; };
+  for (; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+    if (c === '"' && f === '') { q = true; quoted = true; }
+    else if (c === ',') push();
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; push(); rows.push(row); row = []; }
+    else f += c;
+  }
+  if (f !== '' || quoted || row.length) { push(); rows.push(row); }
+  return rows;
+}
+const csvGrid = rows => new Map(rows.map((r, i) => [i + 1, new Map(r.map((c, j) => [j + 1, c.v]).filter(([, v]) => v !== ''))]));
+function csvWrite(rows, edits, eol, bom, tail) {
+  const out = rows.map((r, i) => { const e = edits.get(i + 1); return r.map((c, j) => { const v = e && e.col === j + 1 ? e.text : c.v; return c.q || /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); });
+  return (bom ? '\ufeff' : '') + out.join(eol) + (tail ? eol : '');
+}
+const fixCode = v => { const s = normCode(v).toUpperCase(); const m = /^FG(\d{4})$/.exec(s); return m ? 'FG0' + m[1] : s; };
+const codeInText = t => (/FG\d{4,5}/i.exec(String(t || '')) || [''])[0];
+const rnd = (x, mode) => mode === 'up' ? Math.ceil(x - 1e-9) : mode === 'near' ? Math.round(x) : Math.round(x * 100) / 100;
+function weightKg(t) {
+  const m = /(\d+(?:[.,]\d+)?)\s*(kg|กิโลกรัม|กิโล|กก|g|กรัม)/i.exec(String(t || '')); if (!m) return null;
+  const n = parseFloat(m[1].replace(',', '.')); return /^(kg|กิโล|กก)/i.test(m[2]) ? n : n / 1000;
+}
+const nameOk = (desc, title) => { // does some word of the price-list name (letter-pair match) appear in the listing title?
+  const bg = x => { const t = String(x).toLowerCase().replace(/[\s()\[\]\/,.\-]+/g, ''), o = new Set(); for (let i = 0; i < t.length - 1; i++) o.add(t.slice(i, i + 2)); return o; };
+  const T = bg(title), words = String(desc).split(/[\s()\/,]+/).filter(w => w.length >= 3); if (!words.length) return true;
+  return words.some(w => { const d = bg(w); let n = 0; d.forEach(x => T.has(x) && n++); return n / d.size >= 0.7; });
+};
+
+/** Price-list items keyed by code (uses the columns chosen in step 2). */
+function readItems(src, cfg) {
+  const hdr = src.get(cfg.headerRow) || new Map();
+  const find = (re, d) => { for (const [c, v] of [...hdr].sort((a, b) => a[0] - b[0])) if (typeof v === 'string' && re.test(v.trim())) return c; return d; };
+  const dCol = find(/^description$/i, 4), uCol = find(/^unit$/i, 5);
+  const items = new Map(), seen = new Map();
+  for (const [r, row] of src) {
+    if (r <= cfg.headerRow) continue; const code = normCode(row.get(cfg.code)).toUpperCase(); if (!code) continue;
+    seen.set(code, (seen.get(code) || 0) + 1);
+    items.set(code, { code, name: row.get(dCol) ?? '', unit: row.get(uCol) ?? '', pack: row.get(cfg.pack), p: Object.fromEntries(CHANNELS.map(c => [c.key, row.get(cfg[c.key])])) });
+  }
+  for (const [c, n] of seen) if (n > 1) items.get(c).dup = true;
+  return items;
+}
+
+/** Find spec columns from header row 1 of a platform export. */
+function platCols(grid, spec) {
+  const hdr = [...(grid.get(1) || [])]; const cols = {};
+  for (const [k, re] of Object.entries(spec.h)) { const f = hdr.find(([c, v]) => typeof v === 'string' && re.test(v.trim())); cols[k] = f ? f[0] : null; }
+  if (!cols.price || !(cols.code || cols.code2 || (spec.byName && cols.name))) throw new Error('ไม่พบคอลัมน์ราคา/SKU — ไฟล์นี้เป็นของ ' + spec.label + ' ใช่ไหม');
+  return cols;
+}
+
+/** One entry per listing row: new price, or the reason it is left unchanged. */
+const nmKey = t => String(t || '').toLowerCase().replace(/fg\d{4,5}/g, '').replace(/[\s()\[\]\/,.\-–_*:'"]+/g, '');
+function nameIndex(items) { // ชื่อใน Price List → รหัส (เฉพาะชื่อที่ไม่ซ้ำ) ใช้กับ LINE MAN ที่ไม่มีช่อง SKU
+  const m = new Map(), bad = new Set();
+  for (const it of items.values()) { const k = nmKey(it.name); if (k.length < 4) continue; if (m.has(k) && m.get(k) !== it.code) bad.add(k); else m.set(k, it.code); }
+  bad.forEach(k => m.delete(k)); return m;
+}
+function planPlatform(grid, spec, cols, items, mode) {
+  const rows = [], edits = new Map(), NI = spec.byName ? nameIndex(items) : null;
+  for (const [r, row] of grid) {
+    if (r < spec.start) continue; const cur = row.get(cols.price); if (cur == null || cur === '') continue;
+    const title = row.get(cols.name) ?? '', vari = cols.vari ? row.get(cols.vari) : null;
+    const cands = [cols.code2 && row.get(cols.code2), cols.code && row.get(cols.code), codeInText(cols.code2 && row.get(cols.code2)), codeInText(cols.code && row.get(cols.code)), codeInText(title)].map(fixCode);
+    if (spec.byName) { const t2 = cols.name2 ? row.get(cols.name2) : ''; cands.push(fixCode(codeInText(t2))); }
+    let byNm = false;
+    if (NI && !cands.some(Boolean)) { const t2 = cols.name2 ? row.get(cols.name2) : ''; const hit = NI.get(nmKey(title)) || NI.get(nmKey(String(title).replace(/\([^)]*\)/g, ''))) || (t2 && NI.get(nmKey(t2))); if (hit) { cands.push(hit); byNm = true; } }
+    const shown = cands.find(Boolean) || '', code = cands.find(c => items.has(c)) || '';
+    const it = items.get(code); let reason = null, val = null, how = 'ตามแพค';
+    if (!shown) reason = spec.byName ? 'ชื่อไม่มีรหัส FG และไม่ตรงกับชื่อใน Price List — ตรวจเอง' : 'ไม่มีรหัสสินค้า (SKU) — ใส่เองหรือแก้ใน Seller Center';
+    else if (!code) reason = 'ไม่มีรหัสนี้ใน Price List';
+    else if (it.dup) reason = 'รหัสซ้ำใน Price List';
+    else if (!nameOk(it.name, title)) reason = 'ชื่อไม่ตรงกับรหัส (Price List: ' + it.name + ')';
+    else if (!isNum(it.pack) || it.pack <= 0) reason = 'ไม่มีแพคไซส์';
+    else if (!isNum(it.p[spec.ch || 'ecom']) || it.p[spec.ch || 'ecom'] <= 0) reason = 'ไม่มีราคา ' + (CH_LABEL[spec.ch] || 'E Com');
+    else {
+      const P = it.p[spec.ch || 'ecom']; let x = P;
+      if (/^kg$/i.test(String(it.unit).trim())) { const w = weightKg(vari); if (w && Math.abs(w - it.pack) > 1e-6) { x = P / it.pack * w; how = 'ตามน้ำหนัก ' + vari; } }
+      val = rnd(x, mode); how += ' · ' + (CH_LABEL[spec.ch] || 'E Com') + (byNm ? ' · จับคู่จากชื่อ (โปรดตรวจ)' : '');
+      const dc = cols.disc ? parseFloat(row.get(cols.disc)) : 0; if (dc > 0) how += ' · มีส่วนลดในไฟล์ ' + dc + ' (ไม่แก้)';
+    }
+    const kind = reason ? 'skip' : parseFloat(cur) === val ? 'same' : 'changed';
+    if (kind === 'changed') edits.set(r, { col: cols.out || cols.price, text: spec.dec || mode === 'none' ? val.toFixed(2) : String(val) });
+    rows.push({ r, code: shown, title, cur, val, kind, note: reason || how });
+  }
+  return { rows, edits };
+}
+
+/** Rewrite only the price cell of the edited rows (keeps each cell's style). */
+async function applyPrices(book, path, edits) {
+  const xml = await book.text(path);
+  const out = xml.replace(ROW_RE, (whole, ra, tail, body) => {
+    const e = edits.get(+attr(ra, 'r')); if (!e) return whole; let hit = false;
+    const nb = (body || '').replace(CELL_RE, (w, ca) => {
+      const ref = attr(ca, 'r'); if (colIdx(ref.replace(/\d+/g, '')) !== e.col) return w; hit = true; const s = attr(ca, 's');
+      return `<c r="${ref}"${s ? ` s="${s}"` : ''} t="inlineStr"><is><t>${esc(e.text)}</t></is></c>`;
+    });
+    return hit ? `<row${ra}>${nb}</row>` : whole;
+  });
+  await book.setText(path, out); return writeZip(book.entries);
+}
+
+/** All channels, per pack and per kg, as CSV text (for Grab / LINE MAN / LINE SHOPPING). */
+function allPricesCsv(items) {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"', f = v => isNum(v) ? v.toFixed(2) : '';
+  const head = ['code', 'name', 'unit', 'pack_size', ...CHANNELS.flatMap(c => [c.key + '_per_pack', c.key + '_per_kg'])];
+  const lines = [...items.values()].map(it => [it.code, it.name, it.unit, it.pack, ...CHANNELS.flatMap(c => [f(it.p[c.key]), isNum(it.pack) && it.pack > 0 ? f(it.p[c.key] / it.pack) : ''])].map(q).join(','));
+  return '\ufeff' + [head.map(q).join(','), ...lines].join('\r\n');
+}
+
+if (typeof module !== 'undefined') module.exports = { Book, detectSource, buildPlan, applyPlan, CHANNELS, colIdx, colName, PLATFORMS, readItems, platCols, planPlatform, applyPrices, allPricesCsv, csvParse, csvGrid, csvWrite };
+</script>
+
 <script>
-const PF=[["em","E-Marketplace",15,"02_EMarketplace_Gross"],["qc","Q-Commerce",20,"03_QCommerce_Gross"],["lo","Line OA",8,"05_LineOA_Gross"],["cs","Cash",5,"01_Cash_Gross"]];
-const FX=[["power","ค่าไฟ","pct",2],["staff","ค่าพนักงาน","pct",3],["pack","ค่าแพ็คเกจ","thb",1.5],["ship","ค่าขนส่ง","pct",4]];
-const DB0="FG01002:300g;FG01003:500g;FG01004:300g;FG01005:300g;FG01006:300g;FG01007:300g;FG01008:300g;FG01009:300g;FG01010:250g;FG01011:100g;FG01014:100g;FG01016:100g;FG01017:100g;FG01018:100g;FG01019:250g;FG01020:250g;FG01022:10pc;FG01032:50g;FG01033:250g;FG01035:100g;FG01037:150g;FG01094:100g;FG02001:1kg;FG02002:800g;FG02003:400g;FG02004:400g;FG02005:300g;FG02006:250g;FG03002:250g;FG03006:1kg;FG03007:200g;FG04001:30g;FG04002:30g;FG04003:30g;FG04004:100g;FG04006:30g;FG04007:100g;FG04008:100g;FG04009:100g;FG04010:50g;FG04011:50g;FG04012:30g;FG04014:50g;FG05001:200g;FG05002:;FG05003:;FG05004:200g;FG05007:;FG05008:250g;FG05010:200g;FG05012:80g;FG05016:;FG06001:200g;FG06002:800g;FG06003:500g;FG06004:500g;FG06005:250g;FG06008:500g;FG06009:500g;FG06010:1kg;FG06012:500g;FG06022:1kg;FG06037:250g;FG06099:500g;FG06102:500g;FG06103:500g;FG07001:1kg;FG07002:1kg;FG07003:500g;FG07004:500g;FG07006:1kg;FG07007:1kg;FG07040:250g;FG08002:500g;FG08003:300g;FG08004:300g;FG08005:300g;FG08006:250g;FG08007:400g;FG08008:200g;FG08009:1kg;FG08012:200g;FG08015:250g;FG08016:100g;FG08017:200g;FG08018:200g;FG08044:1pc;FG08045:;FG08056:;FG09001:200g;FG09002:200g;FG09003:200g;FG09004:500g;FG09005:500g;FG09006:600g;FG09010:400g;FG09011:500g;FG09012:200g;FG09014:200g;FG09018:100g;FG09020:100g;FG09022:200g;FG09023:200g;FG09025:200g;FG09027:250g;FG09028:250g;FG09032:250g;FG09034:250g;FG09058:200g;FG09068:250g;FG09074:;FG09075:200g;FG10002:4pc;FG10003:1kg;FG10004:500g;FG10005:;FG10006:;FG10007:;FG10008:;FG10010:;FG10011:1kg;FG10014:1kg;FG10016:;FG10017:;FG10019:1kg;FG10020:1kg;FG10022:1kg;FG10023:;FG10024:;FG10027:3pc;FG10029:500g;FG10030:500g;FG10031:500g;FG10032:500g;FG10033:4pc;FG10035:4pc;FG10038:1kg;FG10042:500g;FG10043:500g;FG10044:1kg;FG10045:;FG10047:;FG10049:4pc;FG10051:1kg;FG10052:2pc;FG10053:4pc;FG10057:4kg;FG10058:;FG10061:1kg;FG10062:250g;FG10064:;FG10066:500g;FG10067:;FG10068:2pc;FG10069:1kg;FG10074:;FG10080:4pc;FG10081:200g;FG10087:1kg;FG10090:1kg;FG10092:;FG10093:1kg;FG10094:1kg;FG10095:1kg;FG10098:500g;FG10100:1kg;FG10101:;FG10102:1kg;FG10105:;FG10106:1kg;FG10107:;FG10109:2pc;FG10112:600g;FG10113:500g;FG10115:4pc;FG10159:2pc;FG10163:;FG10169:250g;FG10171:500g;FG10172:500g;FG10173:500g;FG10178:250g;FG10181:1kg;FG10183:;FG10187:1kg;FG10228:4kg;FG10233:;FG10234:;FG10235:2pc;FG10241:1kg;FG10250:1kg;FG10252:;FG10253:500g;FG10255:2pc;FG10257:;FG10258:100g;FG11001:250g;FG11003:300g;FG11004:300g;FG11006:300g;FG11007:50g;FG11009:300g;FG11010:300g;FG11011:250g;FG11016:1kg;FG11018:300g;FG11020:250g;FG11022:250g;FG12001:100g;FG12003:100g;FG12005:100g;FG12006:250g;FG12007:200g;FG12009:200g;FG12010:200g;FG12012:100g;FG12013:100g;FG12014:20g;FG12015:200g;FG12016:50g;FG12017:250g;FG12019:200g;FG12021:100g;FG12023:200g;FG14001:300g;FG14002:500g;FG14003:400g;FG14004:900g;FG14007:500g;FG14009:500g;FG15001:200g;FG16001:4pc;FG16002:4pc;FG16004:800g;FG16005:150g;FG16006:500g;FG16007:200g;FG16008:200g;FG16009:250g;FG16010:250g;FG16011:250g;FG16017:50g;FG16018:50g;FG16019:50g;FG16020:100g;FG16021:80g;FG16022:80g;FG16023:100g;FG16024:100g;FG16026:50g;FG16027:200g;FG16081:200g;FG17008:;FG18002:1kg;FG18003:500g;FG18004:500g;FG18006:500g;FG19007:;FG20013:;FG20055:;FG22001:250g;FG22002:250g;FG22003:250g;FG22004:250g;FG22005:250g;FG22006:250g;FG22007:200g;FG22011:200g;FG22012:200g;FG22013:150g;FG22018:200g;FG22019:200g;FG22020:200g;FG22021:200g;FG22024:500g;FG22031:250g;FG22033:500g;FG22034:500g;FG22035:250g;FG22039:250g;FG22040:200g;FG22042:100g;FG22051:200g;FG22052:200g;FG22053:250g;FG22054:500g;FG22055:200g;FG22056:250g;FG22058:500g;FG22059:250g;FG22060:500g;FG22062:250g;FG22063:500g;FG22064:500g;FG22066:1kg;FG22075:250g;FG22078:1kg;FG22079:1kg;FG22080:1kg;FG22081:1kg;FG22083:;FG22085:200g;FG22088:200g;FG22092:100g;FG22093:;FG22094:;FG22095:;FG22096:;FG22098:250g;FG22099:;FG23001:;FG23002:;FG23003:;FG24001:;FG24002:;FG24003:;FG24004:;FG24005:;FG24006:;FG24007:;FG24008:;FG24009:;FG24010:;FG24011:;FG24012:;FG24013:;FG24014:;FG24015:;FG24016:;FG24017:;FG24018:;FG24019:;FG24020:;FG24021:;FG24022:;FG24023:;FG24024:;FG24025:;FG24026:;FG25001:;FG25002:;FG25004:;FG26001:;FG26002:;FG26003:;FG26004:;FG26005:;FG26006:;FG26025:;FG26026:;FG26027:;FG26029:;FG26030:;FG26031:;FG26032:;FG26036:;FG26037:;FG26038:;FG26039:;FG26040:;FG26041:;FG26042:;FG26043:;FG26044:;FG30002:;FG30003:;FG30004:;FG30005:;FG30007:;FG30008:;FG30009:;FG30010:;FG30011:;FG30012:;FG30013:;FG30014:;FG30015:;FG30016:;FG30017:;FG30018:;FG30019:;FG30020:;FG30021:;FG30022:;FG30023:;FG30024:;FG30025:;FG30026:;FG30027:;FG30028:;FG30029:;FG31001:;FG31002:;FG31003:;FG31004:;FG31005:;FG31006:;FG31007:;FG31008:;FG31009:;FG31010:;FG31011:;FG31012:;FG31013:;FG31014:;FG32001:;FG32005:;FG32007:;FG32009:;FG32011:;FG32012:;FG32015:;FG32016:;FG32017:;FG32018:;FG32019:;FG32020:;FG32021:;FG32022:;PK01022:;PK01023:;PK01024:;PK01025:;PK06007:;PK06008:;FG07041:1.2kg;FG09071:250g;FG34001:;FG26046:;FG26047:";
-const DEMO=[["01 LEAFY GREENS กลุ่มผักใบเขียว"],["FG01002","เบบี้คอส Baby Cos","KG",169,160],["FG01003","โรเมนคอส Romaine Cos","KG",80,80.5],["FG01004","กรีนโอ๊ค Green Oak","KG",120,120],["FG01005","เรดโอ๊ค Red Oak","KG",120,100],["FG01011","เบบี้สปีแนช Baby Spinach","KG",400,400],["FG01014","ร็อกเก็ตป่าตัดราก Wild Rocket","KG",300,290],["FG01022","ใบงาเกาหลี Kkaennip leaf","Pack",180,180],
-["07 SQUASHES กลุ่มแตง"],["FG07007","บัตเตอร์นัทสควอช Butternut Squash","KG",110,104],["10 Fruits กลุ่มผลไม้"],["FG10002","ผลไม้ตัวอย่าง (แพ็ค 4 ชิ้น)","PCE",25,23],["FG10020","ส้มซันคิส Orange Sunkist","KG",100,100]];
-let S={fx:[],mk:{},ln:{},ov:{FG01022:100},tol:5,rm:"up"},rows=[],base={},DB={},tab="all",skip={miss:0,out:0},$=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const f2=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const setDB=s=>{DB={};s.split(";").forEach(x=>{const i=x.indexOf(":");if(i>0)DB[x.slice(0,i)]=x.slice(i+1)})};
-let dbs=DB0;
-try{const s=JSON.parse(localStorage.getItem("pa_set")||"null");if(s)S=Object.assign(S,s);base=JSON.parse(localStorage.getItem("pa_base")||"{}");dbs=localStorage.getItem("pa_db")||DB0}catch(e){}
-setDB(dbs);
-if(!Array.isArray(S.fx)||!S.fx.length)S.fx=FX.map(([,n,u,v])=>({n,u,v}));if(!S.ov)S.ov={};PF.forEach(([k,,v,n])=>{if(S.mk[k]==null)S.mk[k]=v;if(!S.ln[k])S.ln[k]=n});
-let save=()=>{try{localStorage.setItem("pa_set",JSON.stringify(S))}catch(e){}};
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+let BUF = null, BOOK = null, SRC = null, PLANS = null, FILENAME = '';
+const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function snap(t){const n=S.rm==="near";
- if(t<200){const r=n?Math.round(t/5)*5:Math.ceil(t/5-1e-9)*5;if(r<200)return r}
- return n?Math.round((t-9)/10)*10+9:Math.ceil((t-9)/10-1e-9)*10+9}
-function sizeOf(it){if(S.ov[it.code]){const q=/^([\d.]+)pc$/.exec(DB[it.code]||"");return q?+q[1]:(it.pk||1)}const m=/^([\d.]+)(kg|g|pc)$/.exec(DB[it.code]||""),u=String(it.unit).toUpperCase();
- if(u=="KG")return m&&m[2]!="pc"?(m[2]=="g"?m[1]/1000:+m[1]):(it.pk||1);
- if(u=="PCE")return m&&m[2]=="pc"?+m[1]:(it.pk||1);return 1}
-function calc(it){const pc=it.cost/(S.ov[it.code]||1)*it.size;let fx=0;for(const x of S.fx)fx+=x.u==="pct"?pc*x.v/100:+x.v;
- const b=pc+fx,p={};PF.forEach(([k])=>p[k]=snap(b*(1+S.mk[k]/100)));return{pc,b,p}}
-function price(it,k){const c=calc(it),pv=base[it.code],n=c.p[k];let v=n,st="new",o;
- if(pv){o=pv.prices[k];if(Math.abs(c.pc-pv.cost)<=S.tol){v=o;st="keep"}else st=n>o?"up":n<o?"dn":"keep"}
- return{v,st,o,u:Math.round(v/it.size*100)/100}}
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => e.target.files[0] && load(e.target.files[0]);
+['dragover', 'dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => e.dataTransfer.files[0] && load(e.dataTransfer.files[0]));
 
-function ui(){
- $("fx").innerHTML=S.fx.map((x,i)=>`<div class="row"><input data-fx="${i}" data-ff="n" value="${esc(x.n)}" style="flex:1;min-width:0"><input type="number" step="0.1" data-fx="${i}" data-ff="v" value="${x.v}"><select data-fu="${i}"><option value="pct"${x.u=="pct"?" selected":""}>%</option><option value="thb"${x.u=="thb"?" selected":""}>฿/แพ็ค</option></select><button class="o" data-fr="${i}" style="padding:2px 8px">✕</button></div>`).join("")+`<button class="o" data-fa="1">＋ เพิ่มค่าใช้จ่าย</button>`;
- $("mk").innerHTML=PF.map(([k,l])=>`<div class="row"><span>${l}</span><input type="number" step="0.1" data-mk="${k}" value="${S.mk[k]}">%<input data-ln="${k}" value="${esc(S.ln[k])}" style="width:150px;font-size:12px"></div>`).join("");
- $("tol").value=S.tol;$("rm").value=S.rm;
- $("ov").innerHTML=Object.entries(S.ov).map(([c,n])=>`<div class="row"><span>${esc(c)} — ต้นทุนต่อ ${n} ชิ้น</span><button class="o" data-or="${esc(c)}" style="padding:2px 8px">✕</button></div>`).join("")+`<div class="row"><input id="oc" placeholder="รหัส เช่น FG01022" style="width:130px"><input type="number" id="on" placeholder="ต่อกี่ชิ้น" style="width:80px"><button class="o" data-oa="1">เพิ่ม</button></div>`;
- $("tabs").innerHTML=[["all","ทั้งหมด"],...PF.map(p=>[p[0],p[1]])].map(([k,l])=>`<button class="${tab==k?"on":""}" data-t="${k}">${l}</button>`).join("");
- $("dbi").textContent=`ฐานข้อมูลสินค้าหน้าร้าน: ${Object.keys(DB).length} รายการ`+(localStorage.getItem("pa_db_manual")==="1"?" (อัปเดตเองจากไฟล์)":typeof ONLINE!=="undefined"&&ONLINE?" (จากแท็บ ฐานสินค้า ในชีตกลาง)":dbs==DB0?" (ค่าเริ่มต้นในแอป)":" (ชุดล่าสุดในเครื่องนี้)");}
-document.addEventListener("input",e=>{const d=e.target.dataset;if(d.fx!=null){const x=S.fx[d.fx];if(d.ff=="n")x.n=e.target.value;else x.v=+e.target.value||0}else if(d.mk)S.mk[d.mk]=+e.target.value||0;else if(d.ln)S.ln[d.ln]=e.target.value;else if(e.target.id=="tol")S.tol=+e.target.value||0;else return;save();render()});
-document.addEventListener("change",e=>{const d=e.target.dataset;if(d.fu){S.fx[d.fu].u=e.target.value;save();render()}if(e.target.id=="rm"){S.rm=e.target.value;save();render()}});
-$("tabs").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;ui();render()}};
-$("q").oninput=render;
-const rb=()=>{save();ui();lastSrc?build(lastSrc,lastLabel):render()};
-document.addEventListener("click",e=>{const d=e.target.dataset;
- if(d.fa!=null){S.fx.push({n:"ค่าใช้จ่ายอื่น",u:"pct",v:0});rb()}
- else if(d.fr!=null){S.fx.splice(+d.fr,1);rb()}
- else if(d.oa!=null){const c=$("oc").value.trim().toUpperCase(),n=+$("on").value;if(c&&n>0){S.ov[c]=n;rb()}}
- else if(d.or){delete S.ov[d.or];rb()}});
-const cols=()=>tab=="all"?PF:PF.filter(p=>p[0]==tab);
-const items=()=>rows.filter(r=>!r.sec);
-const uom=u=>{u=String(u).toUpperCase();return u};
+async function load(file) {
+  $('fileInfo').textContent = 'กำลังอ่านไฟล์…'; $('resCard').classList.add('hidden');
+  try {
+    FILENAME = file.name; BUF = await file.arrayBuffer();
+    BOOK = await Book.open(BUF.slice(0));
+    if (BOOK.sheets.length < 2) throw new Error('ไฟล์มีแท็บไม่พอ');
+    $('fileInfo').innerHTML = `<span class="ok">✓ ${h(file.name)}</span> — ${BOOK.sheets.length} แท็บ: ${BOOK.sheets.map(s => h(s.name)).join(', ')}`;
+    await renderMapping();
+  } catch (err) { $('fileInfo').innerHTML = `<span class="err">อ่านไฟล์ไม่ได้: ${h(err.message)}</span>`; }
+}
 
-function render(){
- const q=$("q").value.toLowerCase(),cs=cols();let nU=0,nK=0,nN=0;
- let h=`<tr><th>รหัส</th><th>รายการ</th><th>แพ็ค</th><th>ต้นทุน/หน่วย</th><th>ต้นทุนแพ็ค+Fix</th>${cs.map(p=>`<th>${p[1]}<br><small>ราคาแพ็ค · ราคา/หน่วย</small></th>`).join("")}</tr>`;
- rows.forEach(it=>{
-  if(it.sec){h+=`<tr class="sec"><td colspan="${5+cs.length}">${esc(it.sec)}</td></tr>`;return}
-  const c=calc(it),pv=base[it.code];PF.forEach(p=>{const a=price(it,p[0]).st;a=="keep"?nK++:a=="new"?nN++:nU++});
-  if(q&&!(it.code+it.desc).toLowerCase().includes(q))return;
-  const d=pv?c.pc-pv.cost:0,pk=it.size==1&&String(it.unit).toUpperCase()!="KG"?"1 "+esc(it.unit):f2(it.size).replace(/\.?0+$/,"")+(String(it.unit).toUpperCase()=="KG"?" กก.":" ชิ้น");
-  h+=`<tr><td>${esc(it.code)}</td><td>${esc(it.desc)}</td><td>${pk}</td><td>${f2(it.cost)}<small>/${esc(it.unit)}</small></td><td>${f2(c.b)}${d?`<small class="${d>0?"up":"dn"}">${d>0?"▲":"▼"} ${f2(Math.abs(d))}</small>`:""}</td>`+
-  cs.map(p=>{const a=price(it,p[0]);const t=a.st=="keep"?(pv?"คงเดิม":""):a.st=="new"?"ใหม่":`${a.st=="up"?"▲":"▼"} เดิม ${a.o}`;
-   return`<td><span class="pr">${a.v}</span> · ${f2(a.u)}<small class="${a.st=="up"||a.st=="dn"?a.st:"ok"}">${t}</small></td>`}).join("")+`</tr>`});
- $("tb").innerHTML=rows.length?h:`<tr><td style="text-align:center;padding:30px;color:var(--mu)">ยังไม่มีข้อมูล — อัปโหลดไฟล์ราคาต้นทุน หรือกด "ลองด้วยข้อมูลตัวอย่าง"</td></tr>`;
- const n=items().length;
- $("chips").innerHTML=n?`<span class="chip">${n} รายการ</span><span class="chip">ปรับราคา ${nU}</span><span class="chip">คงเดิม ${nK}</span><span class="chip">ใหม่ ${nN}</span>`+(skip.miss?`<span class="chip w" title="อยู่ในฐานข้อมูลหน้าร้านแต่ไม่มีในไฟล์ต้นทุน">ไม่มีต้นทุน ${skip.miss}</span>`:"")+(skip.out?`<span class="chip w" title="อยู่ในไฟล์ต้นทุนแต่ไม่ได้ขายหน้าร้าน">ไม่รวม (ไม่ใช่ของหน้าร้าน) ${skip.out}</span>`:""):"";
- $("saps").innerHTML=PF.map(([k,l])=>`<div class="sap"><h3>${l}<span class="hint">${esc(S.ln[k])}</span></h3><textarea readonly id="t_${k}">${items().map(it=>it.code+"\t"+price(it,k).u.toFixed(2)).join("\n")}</textarea><button data-cp="${k}">📋 คัดลอก</button> <button class="o" data-dl="${k}">⬇ ไฟล์ Excel SAP</button> <button class="o" data-pos="${k}">🧾 ส่งเป็นฐานราคา POS</button></div>`).join("");}
-$("saps").onclick=e=>{const d=e.target.dataset;
- if(d.cp){const t=$("t_"+d.cp);t.select();try{navigator.clipboard.writeText(t.value)}catch(x){document.execCommand("copy")}e.target.textContent="คัดลอกแล้ว ✓";setTimeout(()=>e.target.textContent="📋 คัดลอก",1800)}
- if(d.dl&&items().length){const k=d.dl,A=[["Item No.","Item Description","Base Price List","Factor","Base Price","Price","Manual","Inventory UoM","Pricing Unit"]];
-  items().forEach(it=>{const p="THB "+f2(price(it,k).u).replace(/,/g,""),u=uom(it.unit);A.push([it.code,it.desc,S.ln[k],1,p,p,"N",u,u])});
-  const ws=XLSX.utils.aoa_to_sheet(A),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Sheet1");XLSX.writeFile(wb,"SAP_"+S.ln[k]+".xlsx")}};
+async function renderMapping() {
+  SRC = await BOOK.grid(BOOK.sheets[0].path);
+  const det = detectSource(SRC);
+  let maxCol = 1; SRC.forEach(r => r.forEach((v, c) => { if (c > maxCol) maxCol = c; }));
+  const headerText = (c, hr) => [hr - 1, hr, hr + 1].map(r => SRC.get(r)?.get(c)).filter(v => typeof v === 'string').join(' / ') || '—';
+  const colSel = (id, label, val) => `<div><label class="f">${label}<select id="${id}">${Array.from({ length: Math.max(maxCol, 16) }, (_, i) => `<option value="${i + 1}"${i + 1 === val ? ' selected' : ''}>คอลัมน์ ${colName(i + 1)}</option>`).join('')}</select></label><div class="hint" id="${id}_h"></div></div>`;
+  $('srcGrid').innerHTML =
+    `<div><label class="f">แถวหัวตาราง (แท็บ 1: ${h(BOOK.sheets[0].name)})<select id="hdr">${Array.from({ length: 15 }, (_, i) => `<option${i + 1 === det.headerRow ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label><div class="hint">ข้อมูลสินค้าเริ่มแถวถัดไป</div></div>` +
+    colSel('c_code', 'รหัสสินค้า', det.code) + colSel('c_pack', 'แพคไซส์ (kg)', det.pack) +
+    CHANNELS.map(c => colSel('c_' + c.key, 'ราคาต่อแพค → ' + c.label, det[c.key])).join('');
+  $('dstGrid').innerHTML = CHANNELS.map(c => `<div><label class="f">${c.label}<select id="t_${c.key}">${BOOK.sheets.map((s, i) => `<option value="${i}"${i === c.defTab ? ' selected' : ''}>แท็บ ${i + 1}: ${h(s.name)}</option>`).join('')}</select></label></div>`).join('');
+  const refresh = () => {
+    const hr = +$('hdr').value;
+    ['code', 'pack', ...CHANNELS.map(c => c.key)].forEach(k => { $('c_' + k + '_h').textContent = headerText(+$('c_' + k).value, hr); });
+  };
+  $('mapCard').querySelectorAll('select').forEach(s => s.onchange = refresh); refresh();
+  $('mapCard').classList.remove('hidden'); $('runMsg').textContent = ''; renderPlat();
+}
 
-function load(list,label){rows=list;$("src").textContent=label;render()}
-let lastSrc,lastLabel;
-function build(src,label){lastSrc=src;lastLabel=label;
- skip={miss:0,out:0};const seen=new Set(),out=[];let pend=null;
- for(const r of src){if(r.sec){pend={sec:r.sec};continue}
-  if(!(r.code in DB)){skip.out++;continue}seen.add(r.code);r.u0=r.u0||r.unit;r.unit=S.ov[r.code]?"PCE":r.u0;r.size=sizeOf(r);if(pend){out.push(pend);pend=null}out.push(r)}
- skip.miss=Object.keys(DB).filter(c=>!seen.has(c)).length;load(out,label)}
-function parse(buf,name){
- const wb=XLSX.read(buf,{type:"array"}),aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:null});
- const hi=aoa.findIndex(r=>r.some(c=>String(c).trim().toLowerCase()=="item code"));
- if(hi<0)return alert("ไม่พบหัวคอลัมน์ Item Code ในไฟล์");
- const H=aoa[hi].map(c=>String(c||"").trim().toLowerCase()),ix=n=>H.indexOf(n);
- const [ic,id,iu,ip,ik]=["item code","description","unit","pack size","cost per kg"].map(ix),out=[];
- for(const r of aoa.slice(hi+1)){
-  if(!r[ic]){if(typeof r[0]=="string"&&r[0].trim())out.push({sec:r[0].trim()});continue}
-  const c=+r[ik];if(!(c>0))continue;
-  out.push({code:String(r[ic]).trim(),desc:r[id]||"",unit:r[iu]||"",cost:c,pk:+r[ip]||1})}
- build(out,name)}
-const rd=(f,fn)=>f&&f.arrayBuffer().then(b=>fn(b,f.name));
-$("drop").onclick=()=>$("file").click();$("file").onchange=e=>rd(e.target.files[0],parse);
-$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("on")};
-$("drop").ondragleave=()=>$("drop").classList.remove("on");
-$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("on");rd(e.dataTransfer.files[0],parse)};
-$("dbb").onclick=()=>$("dbf").click();
-$("dbf").onchange=e=>rd(e.target.files[0],b=>{ // ฐานข้อมูล: รหัสสินค้า / ชื่อสินค้า / หน่วยนับ หน้าร้าน
- const a=XLSX.utils.sheet_to_json(XLSX.read(b,{type:"array"}).Sheets.Sheet1||{},{header:1}).slice(1),o={};
- a.forEach(r=>{const c=String(r[0]||"").trim();if(!c||c in o)return;const m=/([\d.]+)\s*(kg|g|pc)\b/i.exec(r[2]||"");o[c]=m?m[1]+m[2].toLowerCase():""});
- if(!Object.keys(o).length)return alert("อ่านฐานข้อมูลไม่ได้ (ต้องเป็นชีต Sheet1 คอลัมน์ รหัสสินค้า/ชื่อสินค้า/หน่วยนับ หน้าร้าน)");
- dbs=Object.entries(o).map(([k,v])=>k+":"+v).join(";");try{localStorage.setItem("pa_db",dbs);localStorage.setItem("pa_db_manual","1")}catch(x){}setDB(dbs);ui();alert("อัปเดตฐานข้อมูลหน้าร้านแล้ว "+Object.keys(o).length+" รายการ")});
-$("demo").onclick=()=>{base={};const out=[];
- DEMO.forEach(d=>{if(d.length==1)return out.push({sec:d[0]});const it={code:d[0],desc:d[1],unit:d[2],cost:d[3],pk:1};out.push(it);
-  const o={code:d[0],unit:d[2],cost:d[4],pk:1};o.size=sizeOf(o);const c=calc(o),pr={};PF.forEach(([k])=>pr[k]=c.p[k]);base[d[0]]={cost:c.pc,prices:pr}});
- build(out,"ข้อมูลตัวอย่าง (มีราคาเดือนก่อนจำลองไว้ให้ดูการคงราคา)")};
-$("pt").onclick=()=>{if(!rows.length)return;const cs=cols();
- $("pa").innerHTML=`<h2>DELISH FOODS CO., LTD. — แบบฟอร์มปรับราคา ${esc($("month").value)}</h2><p>แพลตฟอร์ม: ${tab=="all"?"ทั้งหมด":cs[0][1]} · วันที่พิมพ์ ${new Date().toLocaleDateString("th-TH")}</p><table><tr><th>รหัส</th><th>รายการ</th><th>แพ็ค</th><th>ต้นทุนแพ็ค</th>${cs.map(p=>`<th>${p[1]}<br>แพ็ค / หน่วย</th>`).join("")}</tr>`+
- rows.map(it=>it.sec?`<tr><td colspan="${4+cs.length}"><b>${esc(it.sec)}</b></td></tr>`:`<tr><td>${esc(it.code)}</td><td>${esc(it.desc)}</td><td>${it.size}</td><td>${f2(calc(it).pc)}</td>${cs.map(p=>{const a=price(it,p[0]);return`<td><b>${a.v}</b> / ${f2(a.u)}</td>`}).join("")}</tr>`).join("")+
- `</table><div class="sign"><div>ผู้จัดทำ</div><div>ผู้ตรวจสอบ</div><div>ผู้อนุมัติ</div></div>`;window.print()};
+$('runBtn').onclick = async () => {
+  $('runBtn').disabled = true; $('runMsg').textContent = 'กำลังคำนวณ…';
+  try {
+    const cfg = { headerRow: +$('hdr').value, code: +$('c_code').value, pack: +$('c_pack').value };
+    CHANNELS.forEach(c => cfg[c.key] = +$('c_' + c.key).value);
+    const tabs = CHANNELS.map(c => +$('t_' + c.key).value);
+    if (new Set(tabs).size !== tabs.length) throw new Error('เลือกแท็บปลายทางซ้ำกัน');
+    const grids = []; for (const t of tabs) grids.push(await BOOK.grid(BOOK.sheets[t].path));
+    PLANS = buildPlan(SRC, cfg, grids); PLANS.forEach((p, i) => p.tab = BOOK.sheets[tabs[i]]);
+    renderResults(); $('runMsg').textContent = '';
+  } catch (err) { $('runMsg').innerHTML = `<span class="err">${h(err.message)}</span>`; }
+  $('runBtn').disabled = false;
+};
 
-$("xl").onclick=()=>{if(!rows.length)return;
- const hd={font:{bold:true,color:{rgb:"FFFFFF"},name:"Arial"},fill:{fgColor:{rgb:"1B5E20"}},alignment:{horizontal:"center",wrapText:true}},
- sc={font:{bold:true,color:{rgb:"1B5E20"},name:"Arial"},fill:{fgColor:{rgb:"E8F5E9"}}};
- const A=[["DELISH FOODS CO., LTD."],["ราคาขายประจำเดือน "+($("month").value||"")],[],
-  ["Item Code","Description","Unit","ขนาดแพ็ค","ต้นทุน/หน่วย","ต้นทุนแพ็ค+Fix",...PF.flatMap(p=>[p[1]+" ราคาแพ็ค",p[1]+" ราคา/หน่วย"])].map(v=>({v,t:"s",s:hd}))];
- rows.forEach(it=>{if(it.sec)return A.push([{v:it.sec,s:sc}]);const c=calc(it);A.push([it.code,it.desc,it.unit,it.size,it.cost,Math.round(c.b*100)/100,...PF.flatMap(p=>{const a=price(it,p[0]);return[a.v,a.u]})])});
- const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=[{wch:12},{wch:46},{wch:7},{wch:9},{wch:11},{wch:13},...PF.flatMap(()=>[{wch:14},{wch:14}])];
- ws["!merges"]=rows.map((r,i)=>r.sec?{s:{r:i+4,c:0},e:{r:i+4,c:13}}:null).filter(Boolean);
- ws.A1.s={font:{bold:true,sz:14,color:{rgb:"1B5E20"},name:"Arial"}};
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Price list");
- XLSX.writeFile(wb,"Price_summary_"+($("month").value||"new").replace(/\s+/g,"_")+".xlsx")};
-/* ---------- เชื่อมชีตกลาง ---------- */
-const SYNC_URL="https://script.google.com/macros/s/AKfycbwh61f39okKUMOiZYpbgBb0iKws6CJUnzuM2usHoIGxUGbNml35yA5iZj16ssUZ2WP_/exec";
-let BASE_META={},ONLINE=false;
-async function api(action,body){const r=await fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},body||{}))});const j=JSON.parse(await r.text());if(!j.ok)throw new Error(j.message||j.error||"ไม่สำเร็จ");return j.data||{}}
-const syncTxt=t=>{$("sync").textContent=t};
-function modal(html,btns){return new Promise(res=>{const m=document.createElement("div");m.className="mo";m.innerHTML=`<div>${html}<div class="bar">${btns.map((b,i)=>`<button data-i="${i}" class="${b[1]||""}">${b[0]}</button>`).join("")}</div></div>`;document.body.append(m);m.onclick=e=>{const i=e.target.dataset.i;if(i!=null){m.remove();res(+i)}}})}
-// ขนาดแพ็คจากหน่วยในฐานสินค้ากลาง เช่น PACK 300g → 300g · PACK 4pc → 4pc · PACK 1kg → 1kg
-const sizeFromPack=p=>{const m=/([\d.]+)\s*(kg|g|pc|pce|pcs)\b/i.exec(String(p||""));return m?m[1]+(/^p/i.test(m[2])?"pc":m[2].toLowerCase()):""};
-async function syncInit(){
- if(!SYNC_URL){syncTxt("ไม่ได้เชื่อมชีต (ข้อมูลอยู่ในเครื่องนี้)");return}
- try{
-  const [pr,pa]=await Promise.all([api("getProducts",{ver:""}),api("priceAdjGet",{})]);
-  if(pr.products&&localStorage.getItem("pa_db_manual")!=="1"){const o={};Object.entries(pr.products).forEach(([c,v])=>{o[c]=sizeFromPack(v[1])||DB[c]||""});dbs=Object.entries(o).map(([k,v])=>k+":"+v).join(";");setDB(dbs)}
-  if(pa.set){S=Object.assign(S,pa.set);if(!S.ov)S.ov={}}
-  if(pa.base&&Object.keys(pa.base).length){base=pa.base;try{localStorage.setItem("pa_base",JSON.stringify(base))}catch(e){}}
-  BASE_META=pa;ONLINE=true;
-  syncTxt("✅ เชื่อมชีตกลางแล้ว"+(pa.month?" · ราคาเดือนฐาน: "+pa.month+" ("+pa.at+")":" · ยังไม่มีราคาเดือนฐาน"));
-  ui();lastSrc?build(lastSrc,lastLabel):render();
- }catch(e){syncTxt("⚠ เชื่อมชีตไม่ได้ — ใช้ข้อมูลในเครื่องนี้ไปก่อน ("+e.message+")")}}
-let setT=null;
-const pushSet=()=>{if(!ONLINE)return;clearTimeout(setT);setT=setTimeout(()=>api("priceAdjSave",{set:S}).then(()=>syncTxt("✅ บันทึกการตั้งค่าลงชีตแล้ว")).catch(()=>syncTxt("⚠ บันทึกการตั้งค่าลงชีตไม่ได้")),1500)};
-const _save=save;save=()=>{_save();pushSet()};
-// บันทึกเป็นราคาเดือนฐาน → ชีตกลาง (ใช้ร่วมกันทุกเครื่อง)
-$("sv").onclick=async()=>{if(!rows.length)return;const b={};items().forEach(it=>{const p={};PF.forEach(([k])=>p[k]=price(it,k).v);b[it.code]={cost:calc(it).pc,prices:p}});
- const mon=$("month").value.trim();
- if(await modal(`<h3>บันทึกเป็นราคาเดือนฐาน?</h3><p>${items().length} รายการ · รอบราคา <b>${esc(mon||"(ไม่ระบุ)")}</b><br>เดือนหน้าระบบจะเทียบต้นทุนกับชุดนี้${ONLINE?" · บันทึกลงชีตกลาง แท็บ ราคาประจำเดือน":""}</p>`,[["ยกเลิก","o"],["✔ บันทึก"]])!==1)return;
- base=b;try{localStorage.setItem("pa_base",JSON.stringify(b))}catch(e){}render();
- if(!ONLINE){alert("บันทึกในเครื่องนี้แล้ว (ยังไม่เชื่อมชีต)");return}
- try{const list=items().map(it=>{const c=calc(it);return{code:it.code,desc:it.desc,size:it.size,unit:it.unit,cost:Math.round(c.pc*100)/100,prices:b[it.code].prices,units:Object.fromEntries(PF.map(([k])=>[k,price(it,k).u]))}});
-  const d=await api("priceAdjSave",{month:mon,set:S,rows:list,pf:PF.map(p=>[p[0],p[1]])});syncTxt("✅ บันทึกราคาเดือนฐานลงชีตแล้ว · "+(mon||"")+" ("+d.at+")");alert("บันทึกราคาเดือนฐานลงชีตกลางแล้ว "+list.length+" รายการ")}
- catch(e){alert("บันทึกลงชีตไม่สำเร็จ: "+e.message)}};
-// ส่งราคาแพ็คของแพลตฟอร์มที่เลือก → ฐานราคา POS
-document.addEventListener("click",async e=>{const k=e.target.dataset&&e.target.dataset.pos;if(!k)return;
- const l=PF.find(p=>p[0]==k)[1],list=items().map(it=>({code:it.code,p:price(it,k).v}));if(!list.length)return;
- if(!ONLINE)return alert("ต้องเชื่อมชีตกลางก่อน");
- if(await modal(`<h3>ส่งราคา ${esc(l)} เป็นฐานราคา POS?</h3><p>${list.length} รายการ · แอปขายหน้าร้านทุกสาขาจะใช้ราคาแพ็คชุดนี้ (รหัสที่ไม่อยู่ในฐานสินค้าจะถูกข้าม · รหัสอื่นในฐานราคาคงเดิม)</p>`,[["ยกเลิก","o"],["🧾 ส่งเข้า POS"]])!==1)return;
- try{const d=await api("uploadPrices",{rows:list,user:"คำนวณราคา · "+l});alert("อัปเดตฐานราคา POS แล้ว · ฐานราคามี "+d.count+" รหัส"+(d.skipped?" · ข้าม "+d.skipped+" รหัส":""))}catch(x){alert("ส่งไม่สำเร็จ: "+x.message)}});
-ui();render();syncInit();
+let FILTER = 'blank';
+function renderResults() {
+  $('stats').innerHTML = PLANS.map(p => `<div class="stat"><h3>${h(p.tab.name)}</h3>
+    <div><span>ใส่ราคาใหม่</span><b>${p.stat.changed}</b></div>
+    <div><span>ราคาเท่าเดิม (ไม่แก้)</span><b>${p.stat.same}</b></div>
+    <div class="y"><span>ปล่อยว่าง + ไฮไลต์</span><b>${p.stat.blank}</b></div></div>`).join('');
+  const f = [['blank', 'ต้องแก้เอง'], ['changed', 'ราคาใหม่'], ['same', 'เท่าเดิม'], ['all', 'ทั้งหมด']];
+  $('filterTabs').innerHTML = f.map(([k, l]) => `<button data-k="${k}" class="${k === FILTER ? 'on' : ''}">${l}</button>`).join('');
+  $('filterTabs').querySelectorAll('button').forEach(b => b.onclick = () => { FILTER = b.dataset.k; renderResults(); });
+  const fmt = v => isNum(v) ? (+v.toFixed(4)).toString() : '';
+  const rows = PLANS.flatMap(p => p.rows.filter(x => FILTER === 'all' || x.kind === FILTER).map(x => ({ ...x, tab: p.tab.name })));
+  $('tbl').innerHTML = `<tr><th>แท็บ</th><th>แถว</th><th>รหัส</th><th>ชื่อสินค้า</th><th>แพคไซส์</th><th>ราคา/แพค</th><th>ราคาเดิม</th><th>ราคาใหม่ (E/F)</th></tr>` +
+    (rows.length ? rows.slice(0, 3000).map(x => `<tr class="${x.kind === 'blank' ? 'hl' : ''}"><td>${h(x.tab)}</td><td class="num">${x.r}</td><td>${h(x.code)}</td><td>${h(x.name)}</td>
+      <td class="num">${fmt(x.pack)}</td><td class="num">${fmt(x.perPack)}</td><td>${h(x.oldE ?? '')}</td>
+      <td>${x.kind === 'blank' ? `<i>ว่าง — ${h(x.reason)}</i>` : h(x.val)}</td></tr>`).join('') : `<tr><td colspan="8"><small class="mute">ไม่มีรายการ</small></td></tr>`);
+  $('resCard').classList.remove('hidden');
+}
+
+
+/* ---- step 4: platforms ---- */
+const PST = {}; let PFILTER = 'skip';
+const getCfg = () => { const c = { headerRow: +$('hdr').value, code: +$('c_code').value, pack: +$('c_pack').value }; CHANNELS.forEach(x => c[x.key] = +$('c_' + x.key).value); return c; };
+const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
+const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob instanceof Blob ? blob : new Blob([blob])); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+function renderPlat() {
+  for (const k in PST) delete PST[k];
+  $('platGrid').innerHTML = PLATFORMS.map(p => `<div class="stat"><h3>${p.label}</h3><input type="file" accept="${p.csv ? '.csv' : '.xlsx'}" data-k="${p.key}" class="pf"><small class="mute">ราคาแท็บ ${CH_LABEL[p.ch] || 'E Com'} · ไฟล์ ${p.csv ? '.csv' : '.xlsx'}</small>${p.key === 'lineman' ? `<div class="lmBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button class="ghost" id="lmScript" style="font-size:12px;padding:4px 8px">① คัดลอกสคริปต์ดึงเมนู</button><button class="ghost" id="lmUpdate" style="font-size:12px;padding:4px 8px">③ คัดลอกสคริปต์อัปเดตราคา</button></div><small class="mute" style="display:block">① ดึงไฟล์ → ② เลือกไฟล์ที่นี่ แล้วดาวน์โหลดราคาใหม่ → ③ วางสคริปต์ในหน้า Wongnai แล้วเลือกไฟล์ราคาใหม่</small>` : ''}<div class="hint" id="ps_${p.key}">ยังไม่ได้เลือกไฟล์</div><button class="primary hidden" id="pd_${p.key}" style="margin-top:6px">ดาวน์โหลดไฟล์ราคาใหม่</button></div>`).join('');
+  [['lmScript', () => WONGNAI_SCRIPT], ['lmUpdate', () => WONGNAI_UPDATE]].forEach(([id, txt]) => { const b = $(id); if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(txt()); b.textContent = '✓ ' + b.textContent.replace(/^✓ /, '').replace(/^(.)\s*คัดลอก/, '$1 คัดลอก') + 'แล้ว'; } catch (e) { prompt('คัดลอกสคริปต์นี้', txt()); } }; });
+  $('platGrid').querySelectorAll('.pf').forEach(i => i.onchange = e => e.target.files[0] && platLoad(i.dataset.k, e.target.files[0]));
+  PLATFORMS.forEach(p => $('pd_' + p.key).onclick = async () => {
+    const s = PST[p.key];
+    if (p.csv) { saveBlob(new Blob([csvWrite(s.csvRows, s.plan.edits, s.eol, s.bom, s.tail)], { type: 'text/csv;charset=utf-8' }), `${p.label.replace(/\s+/g, '')}_price_update_${stamp()}.csv`); return; }
+    const b = await Book.open(s.buf.slice(0));
+    saveBlob(await applyPrices(b, s.path, s.plan.edits), `${p.label.replace(/\s+/g, '')}_price_update_${stamp()}.xlsx`);
+  });
+  $('platTbl').innerHTML = ''; $('platTabs').innerHTML = ''; $('platCard').classList.remove('hidden');
+}
+async function platLoad(k, file) {
+  const p = PLATFORMS.find(x => x.key === k), msg = $('ps_' + k);
+  try {
+    msg.textContent = 'กำลังอ่านไฟล์…'; const buf = await file.arrayBuffer();
+    if (p.csv) {
+      const u8 = new Uint8Array(buf), bom = u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF; let text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(buf); if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+      const eol = /\r\n/.test(text) ? '\r\n' : '\n', tail = /\r?\n$/.test(text);
+      const csvRows = csvParse(tail ? text.replace(/\r?\n$/, '') : text), grid = csvGrid(csvRows);
+      PST[k] = { buf, csvRows, eol, bom, tail, grid, cols: platCols(grid, p), name: file.name };
+      platCompute(k); return;
+    }
+    const book = await Book.open(buf.slice(0));
+    const sh = typeof p.sheet === 'number' ? book.sheets[p.sheet] : book.sheets.find(s => s.name.toLowerCase() === p.sheet);
+    if (!sh) throw new Error('ไม่พบแท็บข้อมูลของ ' + p.label);
+    const grid = await book.grid(sh.path); PST[k] = { buf, path: sh.path, grid, cols: platCols(grid, p), name: file.name };
+    platCompute(k);
+  } catch (err) { delete PST[k]; msg.innerHTML = `<span class="err">${h(err.message)}</span>`; $('pd_' + k).classList.add('hidden'); }
+}
+function platCompute(k) {
+  const p = PLATFORMS.find(x => x.key === k), s = PST[k]; if (!s) return;
+  s.plan = planPlatform(s.grid, p, s.cols, readItems(SRC, getCfg()), $('rnd').value);
+  const c = x => s.plan.rows.filter(r => r.kind === x).length;
+  $('ps_' + k).innerHTML = `<span class="ok">✓ ${h(s.name)}</span><br>ราคาใหม่ <b>${c('changed')}</b> · เท่าเดิม ${c('same')} · <span class="y">ไม่แก้ (ต้องตรวจ) <b>${c('skip')}</b></span>`;
+  $('pd_' + k).classList.remove('hidden'); platTable();
+}
+function platTable() {
+  const f = [['skip', 'ต้องตรวจ'], ['changed', 'ราคาใหม่'], ['same', 'เท่าเดิม'], ['all', 'ทั้งหมด']];
+  $('platTabs').innerHTML = f.map(([k, l]) => `<button data-k="${k}" class="${k === PFILTER ? 'on' : ''}">${l}</button>`).join('');
+  $('platTabs').querySelectorAll('button').forEach(b => b.onclick = () => { PFILTER = b.dataset.k; platTable(); });
+  const rows = PLATFORMS.flatMap(p => PST[p.key] ? PST[p.key].plan.rows.filter(x => PFILTER === 'all' || x.kind === PFILTER).map(x => ({ ...x, pl: p.label })) : []);
+  $('platTbl').innerHTML = '<tr><th>แพลตฟอร์ม</th><th>แถว</th><th>รหัส</th><th>ชื่อสินค้า</th><th>ราคาเดิม</th><th>ราคาใหม่</th><th>หมายเหตุ</th></tr>' +
+    (rows.length ? rows.map(x => `<tr class="${x.kind === 'skip' ? 'hl' : ''}"><td>${x.pl}</td><td class="num">${x.r}</td><td>${h(x.code)}</td><td>${h(String(x.title).slice(0, 40))}</td><td class="num">${h(x.cur)}</td><td class="num">${x.val ?? ''}</td><td>${h(x.note)}</td></tr>`).join('') : '<tr><td colspan="7"><small class="mute">ไม่มีรายการ</small></td></tr>');
+}
+$('rnd').onchange = () => PLATFORMS.forEach(p => platCompute(p.key));
+$('csvBtn').onclick = () => saveBlob(new Blob([allPricesCsv(readItems(SRC, getCfg()))], { type: 'text/csv;charset=utf-8' }), `All_channel_prices_${stamp()}.csv`);
+
+$('dlBtn').onclick = async () => {
+  $('dlBtn').disabled = true; const t = $('dlBtn').textContent; $('dlBtn').textContent = 'กำลังสร้างไฟล์…';
+  try {
+    const book = await Book.open(BUF.slice(0)); // fresh copy of the original each time
+    const blob = await applyPlan(book, PLANS, PLANS.map(p => p.tab.path));
+    const d = new Date(); const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const base = FILENAME.replace(/\.xlsx$/i, '').replace(/[^A-Za-z0-9_\-]+/g, '_').replace(/^_+|_+$/g, '') || 'Price_List';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${base}_per_kg_${stamp}.xlsx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (err) { alert('สร้างไฟล์ไม่สำเร็จ: ' + err.message); }
+  $('dlBtn').disabled = false; $('dlBtn').textContent = t;
+};
 </script>
 </body>
 </html>
